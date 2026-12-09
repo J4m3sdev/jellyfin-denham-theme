@@ -13,7 +13,8 @@
 
 /* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox {
+.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px; border-radius: var(--dl-radius);
 }

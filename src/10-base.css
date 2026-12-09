@@ -38,13 +38,16 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light:hover:not(:disabled), .paper-icon-button-light:active:not(:disabled) { background-color: #F4F1EA1A; color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
 
-/* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only */
+/* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only.
+   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set. */
 .emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
-.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
+.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
+.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
   background: #F4F1EA1A; color: var(--dl-ivory);
   outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px;
 }
-.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
+.button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
 /* Progress, indicators, checkboxes */
 .itemProgressBar { background: #F4F1EA33; }

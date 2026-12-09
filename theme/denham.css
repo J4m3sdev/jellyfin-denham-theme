@@ -87,13 +87,16 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light:hover:not(:disabled), .paper-icon-button-light:active:not(:disabled) { background-color: #F4F1EA1A; color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
 
-/* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only */
+/* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only.
+   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set. */
 .emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
-.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
+.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
+.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
   background: #F4F1EA1A; color: var(--dl-ivory);
   outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px;
 }
-.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
+.button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
 /* Progress, indicators, checkboxes */
 .itemProgressBar { background: #F4F1EA33; }
@@ -152,7 +155,8 @@ a:hover { color: var(--dl-ivory); }
 
 /* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox {
+.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px; border-radius: var(--dl-radius);
 }
@@ -241,9 +245,14 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
 }
 
 /* The stock 40vh banner strip is kept as an empty spacer (its height positions the poster and the title ribbon, which are
-   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead. */
-.itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
-.itemDetailPage .itemBackdrop::before { display: none; }
+   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead.
+   Only at 1000px+ and not in the mobile layout: Jellyfin fills this strip with the banner only in the mobile layout
+   (layoutManager.mobile, html.layout-mobile) and draws no page backdrop there, so phones and tablets (even 1000px+
+   landscape) keep each movie's own banner art. */
+@media (min-width: 1000px) {
+  html:not(.layout-mobile) .itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
+  html:not(.layout-mobile) .itemDetailPage .itemBackdrop::before { display: none; }
+}
 .itemDetailPage .detailRibbon, .layout-desktop .itemDetailPage .detailRibbon { background: none; }
 
 /* FALLBACK: item (and its parents) have no backdrop -> brand still. Prometheus matches the TV launcher loops. */
@@ -301,7 +310,7 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
 /* ---- 70-login.css ---- */
 /* ============================ LOGIN ============================
    Horizontal (left-to-right) white wordmark above the form, as James asked (not the stacked lockup).
-   Art: the brand still stands behind the card (CSS only; leave Dashboard > Splash screen OFF so the two don't stack). */
+   Art: the brand still stands behind the card (CSS only; leave Dashboard > Branding > "Enable splash screen" OFF so the two don't stack). */
 html:has(#loginPage:not(.hide)) .backgroundContainer {
   background:
     radial-gradient(ellipse at 50% 55%, rgba(10,10,10,0) 0%, rgba(10,10,10,.72) 68%, #0A0A0A 100%),
@@ -309,7 +318,8 @@ html:has(#loginPage:not(.hide)) .backgroundContainer {
     var(--dl-ink);
 }
 html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; }
-/* The card is the whole padded wrapper (form + Quick Connect + Forgot password + disclaimer), not just the form */
+/* The card is the whole padded wrapper (form + Quick Connect + Forgot password + disclaimer), not just the form.
+   BRITTLE: this class chain is copied from 10.11.11 markup (no stable id on the wrapper). Re-check on every Jellyfin upgrade. */
 #loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y {
   max-width: 30rem; width: calc(100% - 2rem); margin: 6vh auto 0; padding: 2.8rem 3rem 1.6rem; border-radius: 16px;
   background: #0A0A0AD9; border: 1px solid var(--dl-rule);
@@ -358,7 +368,8 @@ html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; 
   box-shadow: 0 0 0 1px var(--dl-rule), 0 0 0 100vmax rgba(10, 10, 10, .45);
 }
 .docspinner.mdlSpinnerActive { display: block; }
-.docspinner .mdl-spinner__layer-1 { inset: -14px; width: auto; height: auto; }
+/* ring centred on the 112px tile with an even 10px gap past its rounded corners (the corner reaches ~70px from centre) */
+.docspinner .mdl-spinner__layer-1 { inset: -24px; width: auto; height: auto; margin: 0; transform-origin: 50% 50%; }
 .docspinner::before, .docspinner::after {
   content: ""; position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
   border-radius: 22px;
@@ -403,7 +414,14 @@ html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; 
 /* ---- 90-dialogs-forms.css ---- */
 /* ============================ DIALOGS, MENUS, FORMS ============================ */
 .dialog, .actionSheet, .nowPlayingContextMenu, .nowPlayingPlaylist, .formDialog, .dialogContainer .dialog {
-  background-color: var(--dl-surface); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 14px;
+  background-color: var(--dl-surface); color: var(--dl-ivory); border: 1px solid var(--dl-rule);
+}
+/* Rounded corners only on floating dialogs. BRITTLE: mirrors 10.11.11's fullscreen rules (.dialog-fullscreen always;
+   .dialog-fixedSize / .dialog-fullscreen-lowres at max-width 80em or max-height 45em). Re-check on upgrade. */
+.dialog:not(.dialog-fullscreen), .actionSheet { border-radius: 14px; }
+.dialog.dialog-fullscreen { border: 0; }
+@media (max-width: 80em), (max-height: 45em) {
+  .dialog.dialog-fixedSize, .dialog.dialog-fullscreen-lowres { border-radius: 0; border: 0; }
 }
 .dialogBackdrop, .dialogBackdropOpened { background: #0A0A0ACC; }
 .actionSheetMenuItem { border-radius: 8px; }

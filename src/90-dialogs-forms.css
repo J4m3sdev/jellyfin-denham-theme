@@ -1,6 +1,13 @@
 /* ============================ DIALOGS, MENUS, FORMS ============================ */
 .dialog, .actionSheet, .nowPlayingContextMenu, .nowPlayingPlaylist, .formDialog, .dialogContainer .dialog {
-  background-color: var(--dl-surface); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 14px;
+  background-color: var(--dl-surface); color: var(--dl-ivory); border: 1px solid var(--dl-rule);
+}
+/* Rounded corners only on floating dialogs. BRITTLE: mirrors 10.11.11's fullscreen rules (.dialog-fullscreen always;
+   .dialog-fixedSize / .dialog-fullscreen-lowres at max-width 80em or max-height 45em). Re-check on upgrade. */
+.dialog:not(.dialog-fullscreen), .actionSheet { border-radius: 14px; }
+.dialog.dialog-fullscreen { border: 0; }
+@media (max-width: 80em), (max-height: 45em) {
+  .dialog.dialog-fixedSize, .dialog.dialog-fullscreen-lowres { border-radius: 0; border: 0; }
 }
 .dialogBackdrop, .dialogBackdropOpened { background: #0A0A0ACC; }
 .actionSheetMenuItem { border-radius: 8px; }

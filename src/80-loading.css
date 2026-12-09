@@ -26,7 +26,8 @@
   box-shadow: 0 0 0 1px var(--dl-rule), 0 0 0 100vmax rgba(10, 10, 10, .45);
 }
 .docspinner.mdlSpinnerActive { display: block; }
-.docspinner .mdl-spinner__layer-1 { inset: -14px; width: auto; height: auto; }
+/* ring centred on the 112px tile with an even 10px gap past its rounded corners (the corner reaches ~70px from centre) */
+.docspinner .mdl-spinner__layer-1 { inset: -24px; width: auto; height: auto; margin: 0; transform-origin: 50% 50%; }
 .docspinner::before, .docspinner::after {
   content: ""; position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
   border-radius: 22px;

@@ -1,4 +1,4 @@
-/* Paste this BELOW the @import line in Dashboard > General > Custom CSS (about 1 KB).
+/* Paste this BELOW the @import line in Dashboard > Branding > Custom CSS (about 1 KB).
    If the CDN is slow or down the page still opens in Denham Labs Ink and Ivory instead of Jellyfin's stock grey. */
 html, .backgroundContainer, .mainDrawer, .dialog { background-color: #0A0A0A; }
 html, .skinHeader { color: #F4F1EA; }

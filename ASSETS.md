@@ -25,7 +25,7 @@ Everything in `theme/` comes from one of these sources. Derived values are flagg
 - `favicon-*.png`, `favicon.ico`, `apple-touch-icon-180.png`: exported from the official icon.
 
 ## Key art (`theme/img/*.webp`)
-Six Denham Labs brand stills (Apollo, Athena, Atlas, Nike, Prometheus, Thinker), downscaled to about 1920 px and compressed to WebP. `tools/make_art.py` smooths banding in the dark halos of the stills (a mild blur of the dark areas plus dither). It changes no composition. Used only as fallbacks (sign-in background, details when a title has no backdrop).
+Six Denham Labs brand stills (Apollo, Athena, Atlas, Nike, Prometheus, Thinker), downscaled to about 1920 px and compressed to WebP. `tools/make_art.py` smooths banding in the dark halos of the stills (a mild blur of the dark areas plus dither). It changes no composition. Prometheus is the only one used in slice 1 (sign-in background, details when a title has no backdrop). **Apollo, Athena, Atlas, Nike and Thinker are reserved for slice 4** (per-section and Media Bar art) and are not referenced by `denham.css` yet.
 
 ## Not included
 No Jellyfin artwork, no film posters or stills, and no third-party plugin code. The Media Bar section only restyles that plugin's own markup.

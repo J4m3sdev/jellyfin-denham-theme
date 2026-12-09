@@ -12,7 +12,7 @@ Native apps (Android TV, iOS, etc.) ignore web CSS. This themes the web client o
 
 ## Install
 
-Dashboard, then **General**, then **Custom CSS code**. Paste:
+Dashboard, then **Branding**, then **Custom CSS code**. Paste:
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.1.0/theme/denham.css");
@@ -23,7 +23,7 @@ Dashboard, then **General**, then **Custom CSS code**. Paste:
 
 Pin the version in the URL (`@v0.1.0`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
 
-Optional: for sign-in, set **Dashboard > General > Login disclaimer** to your own one-liner. The theme styles it in mono under the form.
+Optional: for sign-in, set **Dashboard > Branding > Login disclaimer** to your own one-liner. The theme styles it in mono under the form.
 
 ### Backdrops
 
@@ -31,9 +31,9 @@ Nothing to configure. The theme works whether **Settings > Display > Backdrops**
 
 ## Rollback
 
-1. Dashboard > General > Custom CSS code: delete the theme lines (or paste back what you had before and save). The page returns to stock Jellyfin.
+1. Dashboard > Branding > Custom CSS code: delete the theme lines (or paste back what you had before and save). The page returns to stock Jellyfin.
 2. Hard-refresh the browser.
-3. If a bad CSS save ever stops the UI from loading, open the user menu and Display, turn on "Disable custom CSS" for yourself, then fix it in the dashboard.
+3. To turn the theme off for just one user (or if a bad CSS save makes the UI hard to use), sign in as that user and go to Settings > Display, turn on **"Disable server-provided custom CSS code"** and save. Then fix the CSS in Dashboard > Branding and turn the setting back off.
 
 ## Hosting trade-off
 
@@ -60,6 +60,10 @@ The screenshots come from a throwaway local Jellyfin 10.11.11 with generated sam
 
 The loader respects `prefers-reduced-motion`: a still D_ and a still arc, no animation.
 
-## Licenses
+## License
 
-Sora and JetBrains Mono are under the SIL Open Font License (texts in `theme/fonts/`). The Denham Labs name, logos and artwork are Denham Labs property and are included only so this theme renders. See [ASSETS.md](ASSETS.md).
+- **Code, CSS and tools:** MIT, see [LICENSE](LICENSE).
+- **Denham Labs name, logos and artwork** (everything in `theme/img/`): all rights reserved. They are not licensed for reuse and are included only so this theme renders.
+- **Fonts:** Sora and JetBrains Mono are under the SIL Open Font License 1.1 (texts in `theme/fonts/`).
+
+See [ASSETS.md](ASSETS.md) for where each asset came from.

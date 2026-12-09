@@ -27,9 +27,14 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
 }
 
 /* The stock 40vh banner strip is kept as an empty spacer (its height positions the poster and the title ribbon, which are
-   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead. */
-.itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
-.itemDetailPage .itemBackdrop::before { display: none; }
+   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead.
+   Only at 1000px+ and not in the mobile layout: Jellyfin fills this strip with the banner only in the mobile layout
+   (layoutManager.mobile, html.layout-mobile) and draws no page backdrop there, so phones and tablets (even 1000px+
+   landscape) keep each movie's own banner art. */
+@media (min-width: 1000px) {
+  html:not(.layout-mobile) .itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
+  html:not(.layout-mobile) .itemDetailPage .itemBackdrop::before { display: none; }
+}
 .itemDetailPage .detailRibbon, .layout-desktop .itemDetailPage .detailRibbon { background: none; }
 
 /* FALLBACK: item (and its parents) have no backdrop -> brand still. Prometheus matches the TV launcher loops. */

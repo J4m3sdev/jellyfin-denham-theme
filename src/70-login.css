@@ -1,6 +1,6 @@
 /* ============================ LOGIN ============================
    Horizontal (left-to-right) white wordmark above the form, as James asked (not the stacked lockup).
-   Art: the brand still stands behind the card (CSS only; leave Dashboard > Splash screen OFF so the two don't stack). */
+   Art: the brand still stands behind the card (CSS only; leave Dashboard > Branding > "Enable splash screen" OFF so the two don't stack). */
 html:has(#loginPage:not(.hide)) .backgroundContainer {
   background:
     radial-gradient(ellipse at 50% 55%, rgba(10,10,10,0) 0%, rgba(10,10,10,.72) 68%, #0A0A0A 100%),
@@ -8,7 +8,8 @@ html:has(#loginPage:not(.hide)) .backgroundContainer {
     var(--dl-ink);
 }
 html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; }
-/* The card is the whole padded wrapper (form + Quick Connect + Forgot password + disclaimer), not just the form */
+/* The card is the whole padded wrapper (form + Quick Connect + Forgot password + disclaimer), not just the form.
+   BRITTLE: this class chain is copied from 10.11.11 markup (no stable id on the wrapper). Re-check on every Jellyfin upgrade. */
 #loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y {
   max-width: 30rem; width: calc(100% - 2rem); margin: 6vh auto 0; padding: 2.8rem 3rem 1.6rem; border-radius: 16px;
   background: #0A0A0AD9; border: 1px solid var(--dl-rule);

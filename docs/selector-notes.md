@@ -7,10 +7,12 @@ Things learned the hard way while building against 10.11.11. Re-check them on up
 - `.backgroundContainer.withBackdrop` is a fixed layer above that image. Stock Dark paints it `rgba(0,0,0,.86)`, and this theme uses it as the scrim (Ink gradient). `.backgroundContainer:not(.withBackdrop)` is the no-backdrop case, where the brand still shows.
 - With "Backdrops" off the page gets `.noBackdropTransparency`, which paints `#101010` on `.detailPagePrimaryContainer` and `.detailPageSecondaryContainer`. The theme makes both transparent.
 - Episodes and seasons fall back to the parent series backdrop.
+- The 40vh `#itemBackdrop` strip only gets the banner image in the **mobile layout** (`html.layout-mobile`, phones and tablets at any width), where no page backdrop is drawn. The theme empties it only at 1000px+ and not in `layout-mobile`.
 - Don't `display:none` the 40vh `.itemBackdrop` strip. `.detailRibbon` (margin-top -7.2em) and the poster (`top:-12.96em`) are positioned against it with negative offsets. Keep it as a transparent spacer.
 - Scope details-only rules with `html:has(#itemDetailPage:not(.hide))` (Chrome 105+, Safari 15.4+, Firefox 121+). The page container is `#itemDetailPage` and the sign-in page is `#loginPage`.
 
 ## Sign-in
+BRITTLE: the wrapper has no id, so the class chain below is copied from the 10.11.11 markup.
 `#loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y` wraps everything: `form.manualLoginForm`, and `.readOnlyContent` with `.btnQuick`, `.btnForgotPassword` and `.loginDisclaimerContainer > .loginDisclaimer`. The theme turns the whole wrapper into the card.
 
 ## Loading
@@ -18,6 +20,8 @@ Things learned the hard way while building against 10.11.11. Re-check them on up
 - The boot splash (`.splashLogo`) lives inside `#reactRoot` and is replaced when React mounts, **before** Custom CSS arrives. Custom CSS cannot restyle it. Patching it needs File Transformation, which is out of scope for this slice.
 
 ## Misc
+- Dialog corners: only floating dialogs are rounded. `.dialog-fullscreen` is always fullscreen, and `.dialog-fixedSize` / `.dialog-fullscreen-lowres` go fullscreen at max-width 80em or max-height 45em. These rules mirror stock and are brittle.
+- Focus: `.show-focus` is Jellyfin's keyboard-mode class. The theme also styles `:focus-visible`.
 - Custom CSS `@import` must come first. Relative `url()` inside the imported file resolves against that file.
 - Cross-origin fonts need CORS. jsDelivr sends `Access-Control-Allow-Origin: *`.
 - Stock Dark hard-codes the accent `#00a4dc` in many rules (submit button, selected drawer item, focused inputs, checkboxes, progress bars, tabs, indicators). Each is overridden in `src/`.
