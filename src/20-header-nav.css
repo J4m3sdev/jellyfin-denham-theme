@@ -1,0 +1,27 @@
+/* ============================ HEADER + NAV ============================ */
+.skinHeader.semiTransparent, .skinHeader-withBackground {
+  background: linear-gradient(#0A0A0AF2, #0A0A0A99 70%, #0A0A0A00);
+  border: 0;
+}
+/* Horizontal wordmark, replacing the Jellyfin banner in the header. Official file, never recolored. */
+.pageTitleWithDefaultLogo, .layout-tv .pageTitleWithDefaultLogo {
+  background-image: url("img/denham-labs-horizontal-white.svg");
+  background-size: contain; background-repeat: no-repeat; background-position: left center;
+  width: 10.5rem; height: 1.7rem; margin-left: .8rem; opacity: 1;
+}
+.headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
+.emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
+.emby-tab-button-active, .emby-tab-button-active:hover { color: var(--dl-ivory); }
+.emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
+.emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
+
+.mainDrawer, .drawer-open { background-color: var(--dl-ink); border-right: 1px solid var(--dl-rule); }
+.navMenuOption { color: var(--dl-muted); border-radius: var(--dl-radius); margin: 2px 8px; }
+.navMenuOption:hover { background: var(--dl-hover); color: var(--dl-ivory); }
+.navMenuOption-selected, .navMenuOption-selected:hover {
+  background: #F4F1EA14 !important; color: var(--dl-ivory);
+  box-shadow: inset 3px 0 0 var(--dl-tint);
+}
+.navMenuOptionIcon { color: inherit; }
+.navMenuOptionText, .sectionName { font-weight: 500; }
+.sidebarHeader, .navMenuDivider { color: var(--dl-muted); font-family: var(--dl-mono); font-size: .72rem; text-transform: uppercase; border-color: var(--dl-rule); }

@@ -1,0 +1,57 @@
+/* ============================ HOME + CARDS ============================ */
+.card .cardBox, .cardBox { border-radius: var(--dl-radius); }
+.cardScalable, .cardImageContainer, .cardOverlayContainer { border-radius: var(--dl-radius); }
+.visualCardBox { background-color: var(--dl-surface); border: 1px solid var(--dl-rule); }
+.cardBox:not(.visualCardBox) .cardPadder { background-color: var(--dl-surface); }
+.cardText { font-weight: 600; font-size: .92rem; color: var(--dl-ivory); }
+.cardText-secondary { font-weight: 400; font-size: .8rem; color: var(--dl-muted); }
+.defaultCardBackground1 { background-color: #1a2236; }
+.defaultCardBackground2 { background-color: #2b2a27; }
+.defaultCardBackground3 { background-color: #22396B; }   /* Navy as a small placeholder tile only */
+.defaultCardBackground4 { background-color: #1b1a18; }
+.defaultCardBackground5 { background-color: #3a3833; }
+
+/* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
+.card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox {
+  border-color: var(--dl-ivory) !important;
+  outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px; border-radius: var(--dl-radius);
+}
+.cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
+.cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
+.cardOverlayContainer { background: linear-gradient(to top, #0A0A0AE6, #0A0A0A33); }
+.cardIndicators .indicator { background: #0A0A0ACC; color: var(--dl-ivory); }
+.playedIndicator { color: var(--dl-ink); }
+.personCard .cardScalable { border: 1px solid var(--dl-rule); }
+
+/* Card hover lift only where there is a pointer; reduced motion removes it below */
+@media (hover: hover) and (pointer: fine) {
+  .card .cardBox { transition: transform .18s var(--dl-ease); }
+  .card:hover .cardBox { transform: translateY(-3px); }
+}
+
+/* Home row spacing and the "Continue watching" progress bar sits on the image edge */
+.verticalSection { margin-bottom: 1.4rem; }
+.itemProgressBar { height: 5px; }
+.emby-scrollbuttons .paper-icon-button-light { background: #0A0A0ACC; border: 1px solid var(--dl-rule); color: var(--dl-ivory); }
+.homeSectionsContainer .emby-button.sectionTitleTextButton { color: var(--dl-ivory); }
+
+/* Library chrome */
+.alphaPickerButton { color: var(--dl-muted); font-family: var(--dl-mono); }
+.alphaPickerButton-selected { color: var(--dl-ink); background: var(--dl-ivory); }
+.alphaPicker-fixed { background: transparent; }
+.listItem { border-radius: var(--dl-radius); }
+.listItem:hover { background: var(--dl-hover); }
+.listItem:focus { background: var(--dl-hover); }
+.listItem-border { border-color: var(--dl-rule) !important; }
+.paperList, .collapseContent, .formDialogHeader:not(.formDialogHeader-clear), .formDialogFooter:not(.formDialogFooter-clear) {
+  background-color: var(--dl-surface); border-color: var(--dl-rule);
+}
+.emby-collapsible-button { border-color: var(--dl-rule); }
+.detailTableBodyRow-shaded:nth-child(2n) { background: var(--dl-surface); }
+.itemSelectionPanel { border: 1px solid var(--dl-ivory); }
+.selectionCommandsPanel { background: var(--dl-ivory); color: var(--dl-ink); }
+.infoBanner { background: var(--dl-surface); border: 1px solid var(--dl-rule); }
+/* Stock uses red for "played" and "rated" and blue for "downloaded"; the brand kit has no status colors, so use the tint */
+.playstatebutton-icon-played, .ratingbutton-icon-withrating { color: var(--dl-tint); }
+.downloadbutton-icon-complete, .downloadbutton-icon-on { color: var(--dl-tint); }

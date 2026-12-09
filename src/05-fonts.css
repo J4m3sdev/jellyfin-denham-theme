@@ -1,0 +1,15 @@
+/* Fonts are self-hosted (SIL OFL 1.1, see fonts/OFL-*.txt) so no page load calls Google. Paths are relative to this stylesheet. */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/Sora-latin-wght.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/JetBrainsMono-latin-wght.woff2") format("woff2");
+}

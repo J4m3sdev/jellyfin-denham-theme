@@ -1,0 +1,61 @@
+/* ============================ ITEM DETAILS: the title's own backdrop, full-bleed ============================
+   How 10.11.11 renders it (verified against jellyfin-web 10.11.11 source and a live instance):
+   - On the details page the app calls setBackdrops([item], null, detailsBanner). The backdrop is drawn into
+     .backdropContainer > .backdropImage (position: fixed, z-index: -1). That happens when the user's "Details banner"
+     display setting is on (the default) OR the "Backdrops" display setting is on, at widths >= 1000px and not on a phone.
+   - .backgroundContainer.withBackdrop is a fixed layer ABOVE the backdrop that stock Dark paints rgba(0,0,0,.86): that is the scrim.
+   - When "Backdrops" is OFF (the default) the page gets .noBackdropTransparency, which paints #101010 on
+     .detailPagePrimaryContainer / .detailPageSecondaryContainer and hides the image behind them.
+   - Episodes and seasons fall back to the parent series backdrop (ParentBackdropImageTags). Items with none: no .withBackdrop.
+   So we make the containers transparent, replace the flat 86% black with an Ink gradient scrim, and show brand art
+   only when the item has no backdrop at all. :has() is needed to scope to the details page (Chrome 105+, Safari 15.4+, Firefox 121+). */
+
+.itemDetailPage .detailPagePrimaryContainer,
+.itemDetailPage .detailPageSecondaryContainer,
+.itemDetailPage.noBackdropTransparency .detailPagePrimaryContainer,
+.itemDetailPage.noBackdropTransparency .detailPageSecondaryContainer { background: transparent; background-color: transparent; }
+
+/* The full-bleed backdrop: crisp, slightly desaturated so Ivory text always wins */
+html:has(#itemDetailPage:not(.hide)) .backdropImage { filter: saturate(.92); background-position: 50% 20%; }
+
+/* Ink scrim: heavy on the left (title, buttons, synopsis), opens to the right, fades to Ink at the bottom for the cast rows */
+html:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+  background:
+    linear-gradient(to right, rgba(10,10,10,.96) 0%, rgba(10,10,10,.80) 30%, rgba(10,10,10,.38) 62%, rgba(10,10,10,.12) 100%),
+    linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,.88) 22%, rgba(10,10,10,0) 58%),
+    linear-gradient(to bottom, rgba(10,10,10,.65) 0%, rgba(10,10,10,0) 16%);
+}
+
+/* The stock 40vh banner strip is kept as an empty spacer (its height positions the poster and the title ribbon, which are
+   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead. */
+.itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
+.itemDetailPage .itemBackdrop::before { display: none; }
+.itemDetailPage .detailRibbon, .layout-desktop .itemDetailPage .detailRibbon { background: none; }
+
+/* FALLBACK: item (and its parents) have no backdrop -> brand still. Prometheus matches the TV launcher loops. */
+html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
+  background:
+    linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.1) 100%),
+    linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0) 55%),
+    url("img/prometheus.webp") right -60px top 30px / 1250px auto no-repeat,
+    var(--dl-ink);
+}
+
+/* Details typography and actions */
+.itemDetailPage .nameContainer .itemName, .itemDetailPage h1.itemName { font-size: clamp(2rem, 3.4vw, 3.6rem); font-weight: 700; line-height: 1.1; letter-spacing: normal; text-transform: none; }
+.itemDetailPage .itemMiscInfo, .itemDetailPage .mediaInfoItem { color: var(--dl-muted); }
+.itemDetailPage .mediaInfoOfficialRating, .itemDetailPage .mediaInfoItem.mediaInfoText { border: 1px solid #F4F1EA55; background: transparent; color: var(--dl-ivory); border-radius: 6px; font-family: var(--dl-mono); font-size: .78rem; }
+.itemDetailPage .tagline, .itemDetailPage .itemTagline { color: var(--dl-tint); font-family: var(--dl-mono); font-size: .85rem; text-transform: uppercase; }
+.itemDetailPage .overview, .itemDetailPage .itemOverview { color: #F4F1EAD9; line-height: 1.7; font-size: 1.02rem; }
+.itemDetailPage .detailSectionContent a, .itemDetailPage .itemGenres a, .itemDetailPage .itemExternalLinks a { color: var(--dl-tint); }
+.itemDetailPage .itemDetailImage, .itemDetailPage .detailImageContainer .card .cardBox { border-radius: 12px; box-shadow: 0 24px 60px #000A; border: 1px solid var(--dl-rule); }
+.itemDetailPage .mainDetailButtons .detailButton, .itemDetailPage .btnPlay { border-radius: var(--dl-radius); }
+.itemDetailPage .btnPlay, .itemDetailPage .btnResume { background: var(--dl-ivory); color: var(--dl-ink); }
+.itemDetailPage .btnPlay .detailButton-icon, .itemDetailPage .btnResume .detailButton-icon { color: var(--dl-ink); }
+.itemDetailPage .btnPlay:hover, .itemDetailPage .btnResume:hover { background: #fff; }
+.itemDetailPage .detailButton:not(.btnPlay):not(.btnResume) { background: #0A0A0A66; border: 1.5px solid #F4F1EA55; }
+.emby-button.detailFloatingButton { background-color: var(--dl-ivory); color: var(--dl-ink); }
+.itemDetailPage .detailSectionHeader, .itemDetailPage .sectionTitle { font-weight: 600; }
+.itemDetailPage .detailLogo { filter: none; }
+
+/* Phones / narrow windows (< 1000px): stock does not draw a page backdrop at all, so the brand fallback art above is what shows. */

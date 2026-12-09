@@ -1,0 +1,59 @@
+/* ============================ BASE ============================ */
+html, body, input, select, textarea, button, .emby-button, .emby-input, .emby-select, .emby-textarea {
+  font-family: var(--dl-ui);
+  letter-spacing: normal;
+}
+html, .backgroundContainer, .dialog, .mainDrawer, .drawer-open,
+.nowPlayingContextMenu, .nowPlayingPlaylist, .preload { background-color: var(--dl-ink); }
+html, .skinHeader { color: var(--dl-ivory); }
+.secondaryText, .cardText-secondary, .fieldDescription, .listItem .secondary,
+.nowPlayingBarSecondaryText, .programSecondaryTitle, .guide-programNameCaret,
+.inputLabel, .inputLabelUnfocused, .selectLabelUnfocused, .textareaLabelUnfocused,
+.checkboxListLabel, .paperListLabel { color: var(--dl-muted); }
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: var(--dl-tint); }
+a, .button-link, .button-flat:hover, .button-accent-flat { color: var(--dl-tint); }
+a:hover { color: var(--dl-ivory); }
+.buttonActive { color: var(--dl-tint) !important; }
+.metadataSidebarIcon, .upNextDialog-countdownText { color: var(--dl-tint); }
+.mediaInfoText { background: #F4F1EA1F; color: var(--dl-ivory); font-family: var(--dl-mono); font-size: .8em; }
+.mediaInfoTimerangeIndicator, .starIcon { color: var(--dl-tint); }
+
+/* scrollbars */
+* { scrollbar-color: var(--dl-rule) var(--dl-ink); }
+::-webkit-scrollbar-track-piece { background-color: var(--dl-ink); }
+::-webkit-scrollbar-thumb:horizontal, ::-webkit-scrollbar-thumb:vertical { background: var(--dl-rule); }
+
+/* Section / row headings: sentence case, no tracking (Guidelines p6) */
+.sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-weight: 600; letter-spacing: normal; text-transform: none; }
+.sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: 1.5rem; }
+.sectionTitleButton, .sectionTitleContainer a.sectionTitle-link { color: var(--dl-ivory); }
+
+/* Buttons */
+.emby-button { border-radius: var(--dl-radius); font-weight: 600; text-transform: none; letter-spacing: normal; }
+.raised, .fab { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); }
+.raised:focus, .fab:focus { background: var(--dl-hover); }
+.button-submit { background: var(--dl-ivory); color: var(--dl-ink); border-color: var(--dl-ivory); }
+.button-submit:focus, .button-submit:hover { background: #fff; color: var(--dl-ink); }
+.button-delete { background: #8c2a2a; color: var(--dl-ivory); } /* status colors are not in the brand kit: placeholder, needs a decision */
+.paper-icon-button-light:hover:not(:disabled), .paper-icon-button-light:active:not(:disabled) { background-color: #F4F1EA1A; color: var(--dl-ivory); }
+.paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
+
+/* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only */
+.emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
+  background: #F4F1EA1A; color: var(--dl-ivory);
+  outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px;
+}
+.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
+
+/* Progress, indicators, checkboxes */
+.itemProgressBar { background: #F4F1EA33; }
+.itemProgressBarForeground, .itemBackdropProgressBar .itemProgressBarForeground { background: var(--dl-tint); }
+.countIndicator, .fullSyncIndicator, .mediaSourceIndicator, .playedIndicator {
+  background: var(--dl-ivory); color: var(--dl-ink); font-family: var(--dl-mono); font-weight: 600;
+}
+.emby-checkbox:checked + span + .checkboxOutline { background-color: var(--dl-ivory); border-color: var(--dl-ivory); color: var(--dl-ink); }
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon { color: var(--dl-ink); }
+.emby-checkbox:focus + span + .checkboxOutline, .emby-checkbox:focus:not(:checked) + span + .checkboxOutline { border-color: var(--dl-tint); }
+.progressring-spiner { border-color: var(--dl-tint); }
+.toast { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: var(--dl-radius); }

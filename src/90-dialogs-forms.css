@@ -1,0 +1,17 @@
+/* ============================ DIALOGS, MENUS, FORMS ============================ */
+.dialog, .actionSheet, .nowPlayingContextMenu, .nowPlayingPlaylist, .formDialog, .dialogContainer .dialog {
+  background-color: var(--dl-surface); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 14px;
+}
+.dialogBackdrop, .dialogBackdropOpened { background: #0A0A0ACC; }
+.actionSheetMenuItem { border-radius: 8px; }
+.actionSheetMenuItem:hover, .actionSheetMenuItem:focus { background: var(--dl-hover); }
+.actionSheetDivider { background: var(--dl-rule); }
+.actionSheetTitle, .formDialogHeaderTitle { font-weight: 600; }
+.formDialogHeader { border-bottom: 1px solid var(--dl-rule); }
+.formDialogFooter { border-top: 1px solid var(--dl-rule); }
+.selectionCommandsPanel .paper-icon-button-light { color: var(--dl-ink); }
+.mdl-switch__track, .MuiSwitch-track { background-color: #F4F1EA33 !important; }
+.MuiSwitch-colorPrimary.Mui-checked, .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { color: var(--dl-ivory); }
+.MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1; }
+.MuiButton-containedPrimary { background-color: var(--dl-ivory); color: var(--dl-ink); }
+.MuiPaper-root { background-color: var(--dl-surface); background-image: none; color: var(--dl-ivory); }

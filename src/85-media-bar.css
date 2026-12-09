@@ -1,0 +1,16 @@
+/* ============================ MEDIA BAR (slice 2; inert until the plugin is installed) ============================
+   The Media Bar plugin ships MakD's slideshow stylesheet, which sets --slideshow-font: "Archivo Narrow".
+   Brand Guidelines v3 p6: never use a condensed or narrow face. These overrides re-skin it with Sora / Ink / Ivory.
+   Selectors (#slides-container, .backdrop, .gradient-overlay, .plot, .dot...) are from slideshowpure.css v6.1.5. */
+:root {
+  --slideshow-font: "Sora", system-ui, sans-serif;
+  --plate: #131313;
+  --plate-accent: #A39E94;
+}
+#slides-container { font-family: var(--dl-ui); }
+#slides-container .plot, #slides-container .plot-container { color: #F4F1EAD9; }
+#slides-container .dot { background: #F4F1EA40; }
+#slides-container .dot.active { background: var(--dl-ivory); }
+#slides-container .play-button, #slides-container .detail-button, #slides-container .favorite-button { border-radius: var(--dl-radius); font-family: var(--dl-ui); }
+#slides-container .spec-value, #slides-container .spec-label, #slides-container .plate-eyebrow { font-family: var(--dl-mono); }
+#slides-container .community-rating-star, #slides-container .plate-eyebrow { color: var(--dl-tint); }

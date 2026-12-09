@@ -1,0 +1,25 @@
+# Jellyfin 10.11.11 selector notes
+
+Things learned the hard way while building against 10.11.11. Re-check them on upgrade.
+
+## Backdrops
+- On a details page the app calls `setBackdrops([item], null, detailsBanner)`. The image is drawn into `.backdropContainer > .backdropImage` (fixed, z-index -1) when "Details banner" is on (the default) **or** "Backdrops" is on, at 1000 px wide or more and not on mobile. URL form: `/Items/{id}/Images/Backdrop/0?tag=...&maxWidth=1920`.
+- `.backgroundContainer.withBackdrop` is a fixed layer above that image. Stock Dark paints it `rgba(0,0,0,.86)`, and this theme uses it as the scrim (Ink gradient). `.backgroundContainer:not(.withBackdrop)` is the no-backdrop case, where the brand still shows.
+- With "Backdrops" off the page gets `.noBackdropTransparency`, which paints `#101010` on `.detailPagePrimaryContainer` and `.detailPageSecondaryContainer`. The theme makes both transparent.
+- Episodes and seasons fall back to the parent series backdrop.
+- Don't `display:none` the 40vh `.itemBackdrop` strip. `.detailRibbon` (margin-top -7.2em) and the poster (`top:-12.96em`) are positioned against it with negative offsets. Keep it as a transparent spacer.
+- Scope details-only rules with `html:has(#itemDetailPage:not(.hide))` (Chrome 105+, Safari 15.4+, Firefox 121+). The page container is `#itemDetailPage` and the sign-in page is `#loginPage`.
+
+## Sign-in
+`#loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y` wraps everything: `form.manualLoginForm`, and `.readOnlyContent` with `.btnQuick`, `.btnForgotPassword` and `.loginDisclaimerContainer > .loginDisclaimer`. The theme turns the whole wrapper into the card.
+
+## Loading
+- The spinner is `.docspinner.mdl-spinner`, created by JS, and gets `.mdlSpinnerActive` while shown. It has four `.mdl-spinner__layer-N` children plus circle-clippers. The theme reuses layer 1 as a sweeping ring and hides the rest.
+- The boot splash (`.splashLogo`) lives inside `#reactRoot` and is replaced when React mounts, **before** Custom CSS arrives. Custom CSS cannot restyle it. Patching it needs File Transformation, which is out of scope for this slice.
+
+## Misc
+- Custom CSS `@import` must come first. Relative `url()` inside the imported file resolves against that file.
+- Cross-origin fonts need CORS. jsDelivr sends `Access-Control-Allow-Origin: *`.
+- Stock Dark hard-codes the accent `#00a4dc` in many rules (submit button, selected drawer item, focused inputs, checkboxes, progress bars, tabs, indicators). Each is overridden in `src/`.
+- Headless testing: after signing in, the SPA stays on `#/login` for a while, so navigate straight to `#/home.html`.
+- Drawer: `h3.sidebarHeader`, `.navMenuOption`, `.navMenuOptionText`. Details buttons: `.mainDetailButtons .btnPlay`, `.btnMoreCommands`. There can be several `.btnMoreCommands`, and the first may be hidden.

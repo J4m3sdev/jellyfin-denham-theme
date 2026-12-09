@@ -1,0 +1,14 @@
+/* ============================ LIBRARY / LISTS / LIVE TV ============================ */
+.libraryPage:not(.itemDetailPage) .pageTabContent { color: var(--dl-ivory); }
+.itemsViewSettingsContainer .paper-icon-button-light { color: var(--dl-muted); }
+.emby-input, .emby-textarea { background: var(--dl-surface); border: 1px solid #F4F1EA33; border-radius: var(--dl-radius); color: var(--dl-ivory); }
+.emby-input:focus, .emby-textarea:focus { border-color: var(--dl-ivory); box-shadow: 0 0 0 2px #F4F1EA33; }
+.emby-select-withcolor { background: var(--dl-surface); border: 1px solid #F4F1EA33; color: var(--dl-ivory); border-radius: var(--dl-radius); }
+.emby-select-withcolor > option { background: var(--dl-surface-2); color: var(--dl-ivory); }
+.emby-select-withcolor:focus { border-color: var(--dl-ivory) !important; }
+.emby-select-tv-withcolor:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
+/* Live TV guide */
+.guide-channelHeaderCell:focus, .programCell:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
+.guide-date-tab-button.emby-tab-button-active, .guide-date-tab-button:focus { color: var(--dl-ivory); }
+.programCell-sports, .programCell-movie, .programCell-kids, .programCell-news { background: var(--dl-surface-2) !important; border-left: 3px solid var(--dl-tint); }
+.programCell-active { background: var(--dl-hover) !important; }

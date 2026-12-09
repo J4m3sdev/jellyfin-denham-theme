@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Denham Labs theme for Jellyfin 10.11.x  ·  tokens
+   Targets jellyfin-web 10.11.11 with the stock DARK theme (server + user theme = Dark).
+   Source of every value is listed in ASSETS.md. Nothing here is invented:
+   - Ink / Ivory / Navy / Navy tint / Stone: Denham Labs Brand Guidelines v3, p5
+   - Muted text #A39E94 and hairline #2A2926: derived tints (Brand Kit art CREDITS.md)
+   - Surfaces (--dl-surface*) and --dl-hover: DERIVED for this theme, not in the brand kit
+   ========================================================================== */
+:root {
+  --dl-ink: #0A0A0A;
+  --dl-ivory: #F4F1EA;
+  --dl-navy: #22396B;        /* gradient stop only; never a fill or logo color (Guidelines p5) */
+  --dl-tint: #7896D2;        /* the accent on Ink: links, progress, active tab, mono labels */
+  --dl-stone: #5E5B55;       /* disabled / decorative only: 2.93:1 on Ink, fails AA for text */
+  --dl-muted: #A39E94;       /* secondary text, 7.42:1 on Ink */
+  --dl-rule: #2A2926;        /* hairlines */
+  --dl-surface: #131313;     /* derived */
+  --dl-surface-2: #1B1A18;   /* derived */
+  --dl-hover: #232220;       /* derived */
+
+  --dl-ui: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --dl-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --dl-radius: 10px;
+  --dl-ring: 3px;            /* focus ring width; the TV launcher uses 3.5dp (ShelfFocus.kt) */
+  --dl-ease: cubic-bezier(.2, .7, .2, 1);
+}

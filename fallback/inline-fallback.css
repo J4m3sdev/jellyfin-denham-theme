@@ -1,0 +1,7 @@
+/* Paste this BELOW the @import line in Dashboard > General > Custom CSS (about 1 KB).
+   If the CDN is slow or down the page still opens in Denham Labs Ink and Ivory instead of Jellyfin's stock grey. */
+html, .backgroundContainer, .mainDrawer, .dialog { background-color: #0A0A0A; }
+html, .skinHeader { color: #F4F1EA; }
+.button-submit { background: #F4F1EA; color: #0A0A0A; }
+a, .button-link, .inputLabelFocused { color: #7896D2; }
+.itemProgressBarForeground { background-color: #7896D2; }
