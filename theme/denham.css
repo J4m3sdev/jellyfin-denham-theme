@@ -143,7 +143,7 @@ a:hover { color: var(--dl-ivory); }
 .skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
 .skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
 .skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
-/* background-color only: the avatar is an inline background-image sized by stock .headerUserButtonRound */
+/* No round hairline on the header user (avatar) button */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
 .emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
@@ -204,7 +204,7 @@ a:hover { color: var(--dl-ivory); }
 }
 
 /* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
-   TV layout puts .show-focus on every card, so it always needs :focus too. A pointer click gets no ring. */
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
 .card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
