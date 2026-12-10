@@ -8,6 +8,7 @@ Fixed
 - TV layout: only the focused card gets the focus ring. Jellyfin marks every card with `show-focus` there, so all cards showed the ring at once.
 - The keyboard focus background now sets only `background-color`, so it no longer resets other background properties (image, size, position) on a focused button.
 - Cards whose image button takes focus now also grow slightly, like other focused cards (off with reduced motion).
+- Card rings and tab text follow keyboard or remote focus only: a clicked card no longer keeps a ring, and a keyboard-focused tab label turns Ivory.
 - README pins `@v0.1.3`.
 
 ## v0.1.2 (2026-12-09)

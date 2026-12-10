@@ -20,7 +20,7 @@
 /* background-color only: the avatar is an inline background-image sized by stock .headerUserButtonRound */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
-.emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
+.emby-tab-button:hover, .emby-tab-button.show-focus:focus, .emby-tab-button:focus-visible { color: var(--dl-ivory); }
 /* .headerTabs prefix so the active tab out-specifies the muted .headerTabs rule above */
 .emby-tab-button-active, .emby-tab-button-active:hover,
 .headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
