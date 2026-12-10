@@ -104,7 +104,7 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
 .emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
 .paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
-  background: #F4F1EA1A; color: var(--dl-ivory);
+  background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: it would reset the header avatar's background-image */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
@@ -147,7 +147,9 @@ a:hover { color: var(--dl-ivory); }
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
 .emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
-.emby-tab-button-active, .emby-tab-button-active:hover { color: var(--dl-ivory); }
+/* .headerTabs prefix so the active tab out-specifies the muted .headerTabs rule above */
+.emby-tab-button-active, .emby-tab-button-active:hover,
+.headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
 .emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
 .emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
 
@@ -200,14 +202,15 @@ a:hover { color: var(--dl-ivory); }
   .detailImageContainer .card:hover .cardBox .cardScalable { box-shadow: none; }
 }
 
-/* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
+/* Focus: ivory ring + slight lift, same language as the TV launcher.
+   TV layout puts .show-focus on every card, so it always needs :focus too. */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox:not(.visualCardBox) .cardScalable,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
@@ -220,6 +223,7 @@ a:hover { color: var(--dl-ivory); }
     outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
   }
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transform: scale(1.04); } /* reduced motion: 80-loading.css */
 }
 .cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
 .cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
@@ -470,6 +474,10 @@ a:hover { color: var(--dl-ivory); }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
   .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
+  /* separate rule: an unsupported :has() would void the whole list above */
+  @supports selector(:has(*)) {
+    .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transform: none; }
+  }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
   .progressring-spiner { animation: none; }
   .backdropImage { transition: none; }

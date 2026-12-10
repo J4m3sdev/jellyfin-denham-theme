@@ -45,7 +45,7 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
 .emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
 .paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
-  background: #F4F1EA1A; color: var(--dl-ivory);
+  background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: it would reset the header avatar's background-image */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;

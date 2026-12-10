@@ -35,14 +35,15 @@
   .detailImageContainer .card:hover .cardBox .cardScalable { box-shadow: none; }
 }
 
-/* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
+/* Focus: ivory ring + slight lift, same language as the TV launcher.
+   TV layout puts .show-focus on every card, so it always needs :focus too. */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox:not(.visualCardBox) .cardScalable,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
@@ -55,6 +56,7 @@
     outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
   }
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transform: scale(1.04); } /* reduced motion: 80-loading.css */
 }
 .cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
 .cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
