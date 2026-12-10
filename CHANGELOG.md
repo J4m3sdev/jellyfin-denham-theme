@@ -1,12 +1,22 @@
 # Changelog
 
+## v0.1.3 (2026-12-10)
+Fixes from a read-only review.
+
+Fixed
+- The active header tab is Ivory again with the tint underline; it was the same muted grey as the other tabs.
+- TV layout: only the focused card gets the focus ring. Jellyfin marks every card with `show-focus` there, so all cards showed the ring at once.
+- The focus background on buttons no longer resets their background image (the header avatar disappeared on focus).
+- Cards whose image button takes focus now also grow slightly, like other focused cards (off with reduced motion).
+- README pins `@v0.1.3`.
+
 ## v0.1.2 (2026-12-09)
 Headings and cards, one consistent scale.
 
 Changed
-- Text under cards is left-aligned and flush with the image edge on every card type (home, library, details, search). Round cards and the sign-in user tiles stay centered.
+- Text under cards is left-aligned and flush with the image edge on every card type (home, library, details, search). The sign-in user tiles and the dashboard users grid stay centered.
 - Card title 1rem / 600 and subtitle .875rem / 400 muted, now driven by tokens (`--dl-fs-card-title`, `--dl-fs-card-sub`, `--dl-lh-card`).
-- Section titles use `--dl-fs-section` with a controlled gap to their row (`--dl-gap-title-cards`). Home rows are spaced closer together (`--dl-gap-section`); dashboard, settings and details keep the roomier gap.
+- Section titles use `--dl-fs-section` with a controlled gap to their row (`--dl-gap-title-cards`); the smaller title padding above it applies to Home only. Home rows are spaced closer together (`--dl-gap-section`); dashboard, settings and details keep the roomier gap.
 - The cast-card border is replaced by the same hairline as every other card.
 - Card art gets a 1px hairline (`--dl-edge`) so dark art no longer melts into Ink. It brightens on hover (`--dl-edge-hover`) and gives way to the focus ring on focus.
 - When a card is hovered and focused at once, the focus look wins (the hover rules now sit above the focus rules). Focus ring and scale values are unchanged.
