@@ -9,7 +9,7 @@ Changed
 - Section titles use `--dl-fs-section` with a controlled gap to their row (`--dl-gap-title-cards`). Home rows are spaced closer together (`--dl-gap-section`); dashboard, settings and details keep the roomier gap.
 - The cast-card border is replaced by the same hairline as every other card.
 - Card art gets a 1px hairline (`--dl-edge`) so dark art no longer melts into Ink. It brightens on hover (`--dl-edge-hover`) and gives way to the focus ring on focus.
-- Cards whose inner image link takes keyboard/remote focus now also scale to 1.04 like the others (`:has()`, inside `@supports`; off under reduced motion).
+- When a card is hovered and focused at once, the focus look wins (the hover rules now sit above the focus rules). Focus ring and scale values are unchanged.
 
 ## v0.1.1 (2026-12-09)
 Fixes from a read-only review (Gemini 4 Carbon via Antigravity, each item checked against the source and the 10.11.11 web bundle), plus polish after the first live install.

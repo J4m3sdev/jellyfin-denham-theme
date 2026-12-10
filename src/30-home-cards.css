@@ -55,7 +55,6 @@
     outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
   }
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
-  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transform: scale(1.04); }
 }
 .cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
 .cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
@@ -67,7 +66,8 @@
 .verticalSection { margin-bottom: 2.4rem; }
 .homeSectionsContainer .verticalSection { margin-bottom: var(--dl-gap-section); } /* home rows only; dashboard, settings and details keep the roomier gap */
 .sectionTitleContainer { margin-bottom: var(--dl-gap-title); }
-.sectionTitleContainer-cards { margin-bottom: var(--dl-gap-title-cards); padding-top: .8em; }
+.sectionTitleContainer-cards { margin-bottom: var(--dl-gap-title-cards); }
+.homeSectionsContainer .sectionTitleContainer-cards { padding-top: .8em; } /* home only; other pages keep stock 1.25em */
 .itemProgressBar { height: 5px; }
 .emby-scrollbuttons .paper-icon-button-light { background: #0A0A0ACC; border: 1px solid var(--dl-rule); color: var(--dl-ivory); }
 .homeSectionsContainer .emby-button.sectionTitleTextButton { color: var(--dl-ivory); }

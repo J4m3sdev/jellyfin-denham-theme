@@ -48,9 +48,6 @@
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
   .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
-  @supports selector(:has(*)) {
-    .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transition: none; transform: none; }
-  }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
   .progressring-spiner { animation: none; }
   .backdropImage { transition: none; }
