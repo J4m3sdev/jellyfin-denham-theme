@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.2 (unreleased, proposed in a PR)
+## v0.1.2 (2026-12-09)
 Headings and cards, one consistent scale.
 
 Changed
