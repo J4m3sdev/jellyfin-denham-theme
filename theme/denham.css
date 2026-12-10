@@ -116,11 +116,13 @@ a:hover { color: var(--dl-ivory); }
   background-color: #F4F1EA1A; color: var(--dl-ivory);
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
-/* TV layout, old web views: the alphabet picker's plain <button>s and list-view rows are not emby-buttons, so they never get
-   .show-focus. Scoped to .layout-tv so a desktop mouse click never shows the ring. */
-.layout-tv .alphaPickerButton:focus, .layout-tv .listItem:focus {
-  background-color: #F4F1EA1A; color: var(--dl-ivory);
-  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+/* TV layout: the alphabet picker's plain <button>s and list-view rows never get .show-focus. Only where :focus-visible is
+   unsupported (applies on Chromium 69 and 85, not on 157), so modern browsers are unchanged. */
+@supports not selector(:focus-visible) {
+  .layout-tv .alphaPickerButton:focus, .layout-tv .listItem:focus {
+    background-color: #F4F1EA1A; color: var(--dl-ivory);
+    outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+  }
 }
 .button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
 .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }

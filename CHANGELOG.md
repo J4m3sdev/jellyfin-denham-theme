@@ -5,7 +5,7 @@ Focus rings on older TV browsers.
 
 Fixed
 - Older TV browsers without `:focus-visible` (webOS and Tizen web views on Chromium before 86) show the remote focus ring, background and card scale again on buttons, tabs, header buttons, cards, Play/Resume, the skip button, the player slider and the selection panel. Every `:focus-visible` selector is now in its own rule, so these browsers no longer drop the TV focus selectors that shared its list. The Play/Resume, skip button and selection panel focus styles are split the same way, so they still win over the generic ring there. Modern browsers look the same.
-- TV layout: the alphabet picker letters and list rows get the focus ring on those older browsers too. They are not Jellyfin buttons, so they never get its TV focus class.
+- TV layout on those older browsers only: the alphabet picker letters and list rows get the focus ring too. They never get Jellyfin's TV focus class. Browsers with `:focus-visible` skip this rule.
 - Media Bar marquee and plate layouts: the slide dots and arrows are back where the plugin puts them. v0.2.0's room for the focus ring had moved them up to 6px lower. When the hero is short on room above the Home rows they can sit up to 3px higher than stock, still clear of the buttons.
 
 Added
