@@ -47,6 +47,9 @@
   .mdlSpinnerActive .mdl-spinner__layer-1, .mdl-spinner__layer-1 { animation: none; }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
-  .card .cardBox, .card:hover .cardBox { transition: none; transform: none; }
+  .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
+  .progressring-spiner { animation: none; }
+  .backdropImage { transition: none; }
+  #slides-container, #slides-container * { animation: none !important; transition: none !important; }
 }

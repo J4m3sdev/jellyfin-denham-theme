@@ -73,9 +73,10 @@ a:hover { color: var(--dl-ivory); }
 ::-webkit-scrollbar-thumb:horizontal, ::-webkit-scrollbar-thumb:vertical { background: var(--dl-rule); }
 
 /* Section / row headings: sentence case, no tracking (Guidelines p6) */
-.sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-weight: 600; letter-spacing: normal; text-transform: none; }
+.sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-family: var(--dl-ui); font-weight: 600; letter-spacing: normal; text-transform: none; }
+.emby-tab-button, .navMenuOptionText, .pageTitle, .cardText-first { font-family: var(--dl-ui); }
 .sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: 1.5rem; }
-.sectionTitleButton, .sectionTitleContainer a.sectionTitle-link { color: var(--dl-ivory); }
+.sectionTitleButton { color: var(--dl-ivory); }
 
 /* Buttons */
 .emby-button { border-radius: var(--dl-radius); font-weight: 600; text-transform: none; letter-spacing: normal; }
@@ -94,7 +95,9 @@ a:hover { color: var(--dl-ivory); }
 .emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
 .paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
   background: #F4F1EA1A; color: var(--dl-ivory);
-  outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px;
+  /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
+     which silently removed this ring in v0.1.0 */
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
 .button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
@@ -116,12 +119,22 @@ a:hover { color: var(--dl-ivory); }
   background: linear-gradient(#0A0A0AF2, #0A0A0A99 70%, #0A0A0A00);
   border: 0;
 }
+/* Fade to transparent only over a backdrop (.semiTransparent). Everywhere else the header and its tabs row scroll over
+   posters and titles, so they get a near-solid Ink. The video player header (.osdHeader) keeps the gradient over the picture. */
+.skinHeader-withBackground:not(.semiTransparent):not(.osdHeader) { background: #0A0A0AE6; }
 /* Horizontal wordmark, replacing the Jellyfin banner in the header. Official file, never recolored. */
 .pageTitleWithDefaultLogo, .layout-tv .pageTitleWithDefaultLogo {
   background-image: url("img/denham-labs-horizontal-white.svg");
   background-size: contain; background-repeat: no-repeat; background-position: left center;
   width: 10.5rem; height: 1.7rem; margin-left: .8rem; opacity: 1;
 }
+/* Round hairline header buttons (mockup .ico). Not in the video player (.osdHeader), where they sit over the picture. */
+.skinHeader:not(.osdHeader) .headerRight .headerButton { border: 1px solid var(--dl-rule); border-radius: 50%; margin: 0 .3rem; color: var(--dl-muted); }
+.skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
+.skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
+.skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
+/* background-color only: the avatar is an inline background-image sized by stock .headerUserButtonRound */
+.skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
 .emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
 .emby-tab-button-active, .emby-tab-button-active:hover { color: var(--dl-ivory); }
@@ -137,7 +150,7 @@ a:hover { color: var(--dl-ivory); }
 }
 .navMenuOptionIcon { color: inherit; }
 .navMenuOptionText, .sectionName { font-weight: 500; }
-.sidebarHeader, .navMenuDivider { color: var(--dl-muted); font-family: var(--dl-mono); font-size: .72rem; text-transform: uppercase; border-color: var(--dl-rule); }
+.sidebarHeader { color: var(--dl-muted); font-family: var(--dl-mono); font-size: .72rem; text-transform: uppercase; border-color: var(--dl-rule); }
 
 /* ---- 30-home-cards.css ---- */
 /* ============================ HOME + CARDS ============================ */
@@ -145,20 +158,35 @@ a:hover { color: var(--dl-ivory); }
 .cardScalable, .cardImageContainer, .cardOverlayContainer { border-radius: var(--dl-radius); }
 .visualCardBox { background-color: var(--dl-surface); border: 1px solid var(--dl-rule); }
 .cardBox:not(.visualCardBox) .cardPadder { background-color: var(--dl-surface); }
-.cardText { font-weight: 600; font-size: .92rem; color: var(--dl-ivory); }
-.cardText-secondary { font-weight: 400; font-size: .8rem; color: var(--dl-muted); }
-.defaultCardBackground1 { background-color: #1a2236; }
-.defaultCardBackground2 { background-color: #2b2a27; }
-.defaultCardBackground3 { background-color: #22396B; }   /* Navy as a small placeholder tile only */
-.defaultCardBackground4 { background-color: #1b1a18; }
-.defaultCardBackground5 { background-color: #3a3833; }
+.cardText { font-family: var(--dl-ui); font-weight: 600; font-size: 1rem; color: var(--dl-ivory); }
+.cardText-secondary { font-weight: 400; font-size: .87rem; color: var(--dl-muted); }
+/* Tiles with no image (Live TV, empty libraries, items without art). Guidelines v3 p5: Navy is a gradient stop only, never a flat fill,
+   so these are the mockup's Ink-based gradients (mockup.css g1-g5) with the icon in soft Ivory. */
+.defaultCardBackground1 { background-image: linear-gradient(150deg, #2b3d63 0%, #12192a 60%, #0d0d0d 100%); }
+.defaultCardBackground2 { background-image: linear-gradient(150deg, #4a4741 0%, #1f1e1b 60%, #0d0d0d 100%); }
+.defaultCardBackground3 { background-image: linear-gradient(150deg, #3a4f80 0%, #161c2b 55%, #0d0d0d 100%); }
+.defaultCardBackground4 { background-image: linear-gradient(150deg, #5E5B55 0%, #26241f 55%, #0d0d0d 100%); }
+.defaultCardBackground5 { background-image: linear-gradient(150deg, #1d2a47 0%, #0f131c 60%, #0a0a0a 100%); }
+.defaultCardBackground { box-shadow: inset 0 0 0 1px #F4F1EA14; }
+.defaultCardBackground .cardImageIcon { color: #F4F1EAB3; }
 
 /* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
-  outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px; border-radius: var(--dl-radius);
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
+}
+/* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
+.card .cardBox { transition: transform .18s var(--dl-ease); }
+.card.show-focus:focus .cardBox, .card:focus-visible .cardBox { transform: scale(1.04); }
+/* Cards whose focusable element is the inner image button (some list and search cards) */
+@supports selector(:has(*)) {
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox.visualCardBox,
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: var(--dl-ivory) !important;
+    outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
+  }
 }
 .cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
 .cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
@@ -174,7 +202,8 @@ a:hover { color: var(--dl-ivory); }
 }
 
 /* Home row spacing and the "Continue watching" progress bar sits on the image edge */
-.verticalSection { margin-bottom: 1.4rem; }
+.verticalSection { margin-bottom: 2.4rem; }
+.sectionTitleContainer { margin-bottom: .9rem; }
 .itemProgressBar { height: 5px; }
 .emby-scrollbuttons .paper-icon-button-light { background: #0A0A0ACC; border: 1px solid var(--dl-rule); color: var(--dl-ivory); }
 .homeSectionsContainer .emby-button.sectionTitleTextButton { color: var(--dl-ivory); }
@@ -211,6 +240,8 @@ a:hover { color: var(--dl-ivory); }
 .emby-select-tv-withcolor:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
 /* Live TV guide */
 .guide-channelHeaderCell:focus, .programCell:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
+/* muted secondary text would be 2.35:1 on the Ivory focus fill */
+.programCell:focus .programSecondaryTitle, .programCell:focus .guide-programNameCaret { color: var(--dl-ink) !important; }
 .guide-date-tab-button.emby-tab-button-active, .guide-date-tab-button:focus { color: var(--dl-ivory); }
 .programCell-sports, .programCell-movie, .programCell-kids, .programCell-news { background: var(--dl-surface-2) !important; border-left: 3px solid var(--dl-tint); }
 .programCell-active { background: var(--dl-hover) !important; }
@@ -228,47 +259,51 @@ a:hover { color: var(--dl-ivory); }
    So we make the containers transparent, replace the flat 86% black with an Ink gradient scrim, and show brand art
    only when the item has no backdrop at all. :has() is needed to scope to the details page (Chrome 105+, Safari 15.4+, Firefox 121+). */
 
-.itemDetailPage .detailPagePrimaryContainer,
-.itemDetailPage .detailPageSecondaryContainer,
-.itemDetailPage.noBackdropTransparency .detailPagePrimaryContainer,
-.itemDetailPage.noBackdropTransparency .detailPageSecondaryContainer { background: transparent; background-color: transparent; }
+/* Everything that needs :has() (plus the containers and banner strip it pairs with) is grouped in @supports, so TV web views
+   without :has() (Chromium < 105) keep the complete stock details page instead of half of this one. */
+@supports selector(:has(*)) {
+  .itemDetailPage .detailPagePrimaryContainer,
+  .itemDetailPage .detailPageSecondaryContainer,
+  .itemDetailPage.noBackdropTransparency .detailPagePrimaryContainer,
+  .itemDetailPage.noBackdropTransparency .detailPageSecondaryContainer { background: transparent; background-color: transparent; }
 
-/* The full-bleed backdrop: crisp, slightly desaturated so Ivory text always wins */
-html:has(#itemDetailPage:not(.hide)) .backdropImage { filter: saturate(.92); background-position: 50% 20%; }
+  /* The full-bleed backdrop: crisp, slightly desaturated so Ivory text always wins */
+  html:has(#itemDetailPage:not(.hide)) .backdropImage { filter: saturate(.92); background-position: 50% 20%; }
 
-/* Ink scrim: heavy on the left (title, buttons, synopsis), opens to the right, fades to Ink at the bottom for the cast rows */
-html:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
-  background:
-    linear-gradient(to right, rgba(10,10,10,.96) 0%, rgba(10,10,10,.80) 30%, rgba(10,10,10,.38) 62%, rgba(10,10,10,.12) 100%),
-    linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,.88) 22%, rgba(10,10,10,0) 58%),
-    linear-gradient(to bottom, rgba(10,10,10,.65) 0%, rgba(10,10,10,0) 16%);
-}
+  /* Ink scrim: heavy on the left (title, buttons, synopsis), opens to the right, fades to Ink at the bottom for the cast rows */
+  html:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+      linear-gradient(to right, rgba(10,10,10,.96) 0%, rgba(10,10,10,.80) 30%, rgba(10,10,10,.38) 62%, rgba(10,10,10,.12) 100%),
+      linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,.88) 22%, rgba(10,10,10,0) 58%),
+      linear-gradient(to bottom, rgba(10,10,10,.65) 0%, rgba(10,10,10,0) 16%);
+  }
 
-/* The stock 40vh banner strip is kept as an empty spacer (its height positions the poster and the title ribbon, which are
-   offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead.
-   Only at 1000px+ and not in the mobile layout: Jellyfin fills this strip with the banner only in the mobile layout
-   (layoutManager.mobile, html.layout-mobile) and draws no page backdrop there, so phones and tablets (even 1000px+
-   landscape) keep each movie's own banner art. */
-@media (min-width: 1000px) {
-  html:not(.layout-mobile) .itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
-  html:not(.layout-mobile) .itemDetailPage .itemBackdrop::before { display: none; }
-}
-.itemDetailPage .detailRibbon, .layout-desktop .itemDetailPage .detailRibbon { background: none; }
+  /* The stock 40vh banner strip is kept as an empty spacer (its height positions the poster and the title ribbon, which are
+     offset with negative margins against it) but its own image is dropped: the page backdrop shows through instead.
+     Only at 1000px+ and not in the mobile layout: Jellyfin fills this strip with the banner only in the mobile layout
+     (layoutManager.mobile, html.layout-mobile) and draws no page backdrop there, so phones and tablets (even 1000px+
+     landscape) keep each movie's own banner art. */
+  @media (min-width: 1000px) {
+    html:not(.layout-mobile) .itemDetailPage .itemBackdrop { background-image: none !important; background-color: transparent !important; animation: none; }
+    html:not(.layout-mobile) .itemDetailPage .itemBackdrop::before { display: none; }
+  }
+  .itemDetailPage .detailRibbon, .layout-desktop .itemDetailPage .detailRibbon { background: none; }
 
-/* FALLBACK: item (and its parents) have no backdrop -> brand still. Prometheus matches the TV launcher loops. */
-html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
-  background:
-    linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.1) 100%),
-    linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0) 55%),
-    url("img/prometheus.webp") right -60px top 30px / 1250px auto no-repeat,
-    var(--dl-ink);
+  /* FALLBACK: item (and its parents) have no backdrop -> brand still. Prometheus matches the TV launcher loops. */
+  html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
+    background:
+      linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.1) 100%),
+      linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0) 55%),
+      url("img/prometheus.webp") right -60px top 30px / 1250px auto no-repeat,
+      var(--dl-ink);
+  }
 }
 
 /* Details typography and actions */
 .itemDetailPage .nameContainer .itemName, .itemDetailPage h1.itemName { font-size: clamp(2rem, 3.4vw, 3.6rem); font-weight: 700; line-height: 1.1; letter-spacing: normal; text-transform: none; }
 .itemDetailPage .itemMiscInfo, .itemDetailPage .mediaInfoItem { color: var(--dl-muted); }
 .itemDetailPage .mediaInfoOfficialRating, .itemDetailPage .mediaInfoItem.mediaInfoText { border: 1px solid #F4F1EA55; background: transparent; color: var(--dl-ivory); border-radius: 6px; font-family: var(--dl-mono); font-size: .78rem; }
-.itemDetailPage .tagline, .itemDetailPage .itemTagline { color: var(--dl-tint); font-family: var(--dl-mono); font-size: .85rem; text-transform: uppercase; }
+.itemDetailPage .tagline { color: var(--dl-tint); font-family: var(--dl-mono); font-size: .85rem; text-transform: uppercase; }
 .itemDetailPage .overview, .itemDetailPage .itemOverview { color: #F4F1EAD9; line-height: 1.7; font-size: 1.02rem; }
 .itemDetailPage .detailSectionContent a, .itemDetailPage .itemGenres a, .itemDetailPage .itemExternalLinks a { color: var(--dl-tint); }
 .itemDetailPage .itemDetailImage, .itemDetailPage .detailImageContainer .card .cardBox { border-radius: 12px; box-shadow: 0 24px 60px #000A; border: 1px solid var(--dl-rule); }
@@ -276,6 +311,11 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
 .itemDetailPage .btnPlay, .itemDetailPage .btnResume { background: var(--dl-ivory); color: var(--dl-ink); }
 .itemDetailPage .btnPlay .detailButton-icon, .itemDetailPage .btnResume .detailButton-icon { color: var(--dl-ink); }
 .itemDetailPage .btnPlay:hover, .itemDetailPage .btnResume:hover { background: #fff; }
+/* Keep Play/Resume solid Ivory on remote/keyboard focus: the generic .emby-button.show-focus:focus (0,3,0) would make it translucent with a black icon */
+.itemDetailPage .btnPlay.show-focus:focus, .itemDetailPage .btnResume.show-focus:focus,
+.itemDetailPage .btnPlay:focus-visible, .itemDetailPage .btnResume:focus-visible {
+  background: var(--dl-ivory); color: var(--dl-ink); outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
 .itemDetailPage .detailButton:not(.btnPlay):not(.btnResume) { background: #0A0A0A66; border: 1.5px solid #F4F1EA55; }
 .emby-button.detailFloatingButton { background-color: var(--dl-ivory); color: var(--dl-ink); }
 .itemDetailPage .detailSectionHeader, .itemDetailPage .sectionTitle { font-weight: 600; }
@@ -296,14 +336,20 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
 /* seek + volume sliders (MUI / mdl) */
 .mdl-slider-container .mdl-slider, .sliderContainer { color: var(--dl-ivory); }
 .mdl-slider::-webkit-slider-runnable-track { background: #F4F1EA33; }
-.mdl-slider-background-lower, .mdl-slider-background-upper { background-color: #F4F1EA33; }
+/* flex = whole track, upper = buffered range (width set by JS), lower = played */
+.mdl-slider-background-flex { background: #F4F1EA26; }
+.mdl-slider-background-upper { background-color: #F4F1EA66; }
 .mdl-slider::-webkit-slider-thumb { background: var(--dl-ivory); box-shadow: 0 0 0 3px #0A0A0A80; }
+.mdl-slider::-moz-range-thumb { background: var(--dl-ivory); border: 0; box-shadow: 0 0 0 3px #0A0A0A80; }
+.mdl-slider:focus-visible::-webkit-slider-thumb, .mdl-slider.show-focus:focus::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+.mdl-slider:focus-visible::-moz-range-thumb, .mdl-slider.show-focus:focus::-moz-range-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
 .mdl-slider-background-flex .mdl-slider-background-lower { background-color: var(--dl-tint); }
-.sliderBubble, .osdSliderBubble { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 8px; font-family: var(--dl-mono); }
+.sliderBubble { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 8px; font-family: var(--dl-mono); }
 .iconOsdProgressInner { background: var(--dl-ivory); }
-/* Skip intro / outro: Intro Skipper (and any Media Segments provider) uses the core web skip button.
-   Selector to be confirmed against 10.11.11 in slice 3 (see docs/selector-notes.md). */
-.skipIntro, .skip-button, .btnSkipSegment { background: var(--dl-ivory); color: var(--dl-ink); border-radius: var(--dl-radius); font-weight: 600; }
+/* Skip intro / outro: Intro Skipper (and any Media Segments provider) uses the core web skip button,
+   button.skip-button (an emby-button) in 10.11.11. Focus keeps it solid so it does not go translucent on TV. */
+.skip-button { background: var(--dl-ivory); color: var(--dl-ink); border-radius: var(--dl-radius); font-weight: 600; }
+.skip-button:hover, .skip-button:focus-visible, .skip-button.show-focus:focus { background: #fff; color: var(--dl-ink); }
 .upNextContainer, .upNextDialog { background: #0A0A0AE6; border: 1px solid var(--dl-rule); border-radius: 14px; }
 .nowPlayingBar, .appfooter, .playlistSectionButton { background: var(--dl-surface); color: var(--dl-ivory); border-top: 1px solid var(--dl-rule); }
 
@@ -311,23 +357,28 @@ html:has(#itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
 /* ============================ LOGIN ============================
    Horizontal (left-to-right) white wordmark above the form, as James asked (not the stacked lockup).
    Art: the brand still stands behind the card (CSS only; leave Dashboard > Branding > "Enable splash screen" OFF so the two don't stack). */
-html:has(#loginPage:not(.hide)) .backgroundContainer {
-  background:
-    radial-gradient(ellipse at 50% 55%, rgba(10,10,10,0) 0%, rgba(10,10,10,.72) 68%, #0A0A0A 100%),
-    url("img/prometheus.webp") center / cover no-repeat,
-    var(--dl-ink);
+/* :has() rules live in @supports so older TV web views (Chromium < 105: webOS <= 23, Tizen <= 7) skip them as a group and
+   keep the stock header logo instead of showing two logos. */
+@supports selector(:has(*)) {
+  html:has(#loginPage:not(.hide)) .backgroundContainer {
+    background:
+      radial-gradient(ellipse at 50% 55%, rgba(10,10,10,0) 0%, rgba(10,10,10,.72) 68%, #0A0A0A 100%),
+      url("img/prometheus.webp") center / cover no-repeat,
+      var(--dl-ink);
+  }
+  html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; }
+  #loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y::before {
+    content: ""; display: block; height: 2rem; margin: 0 auto 1.8rem;
+    background: url("img/denham-labs-horizontal-white.svg") center / contain no-repeat;
+  }
 }
-html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; }
 /* The card is the whole padded wrapper (form + Quick Connect + Forgot password + disclaimer), not just the form.
    BRITTLE: this class chain is copied from 10.11.11 markup (no stable id on the wrapper). Re-check on every Jellyfin upgrade. */
 #loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y {
-  max-width: 30rem; width: calc(100% - 2rem); margin: 6vh auto 0; padding: 2.8rem 3rem 1.6rem; border-radius: 16px;
+  box-sizing: border-box; /* stock divs are content-box: without this the padding pushed the card past narrow phone screens */
+  max-width: 30rem; width: calc(100% - 2rem); margin: 6vh auto 0; padding: 2.8rem clamp(1.25rem, 5vw, 3rem) 1.6rem; border-radius: 16px;
   background: #0A0A0AD9; border: 1px solid var(--dl-rule);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
-#loginPage > .padded-left.padded-right.padded-bottom-page.margin-auto-y::before {
-  content: ""; display: block; height: 2rem; margin: 0 auto 1.8rem;
-  background: url("img/denham-labs-horizontal-white.svg") center / contain no-repeat;
 }
 #loginPage .manualLoginForm { padding: 0; background: none; border: 0; max-width: none; }
 #loginPage .manualLoginForm .sectionTitle { font-size: 1.25rem; font-weight: 600; }
@@ -389,8 +440,11 @@ html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; 
   .mdlSpinnerActive .mdl-spinner__layer-1, .mdl-spinner__layer-1 { animation: none; }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
-  .card .cardBox, .card:hover .cardBox { transition: none; transform: none; }
+  .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
+  .progressring-spiner { animation: none; }
+  .backdropImage { transition: none; }
+  #slides-container, #slides-container * { animation: none !important; transition: none !important; }
 }
 
 /* ---- 85-media-bar.css ---- */
@@ -431,8 +485,21 @@ html:has(#loginPage:not(.hide)) .pageTitleWithDefaultLogo { visibility: hidden; 
 .formDialogHeader { border-bottom: 1px solid var(--dl-rule); }
 .formDialogFooter { border-top: 1px solid var(--dl-rule); }
 .selectionCommandsPanel .paper-icon-button-light { color: var(--dl-ink); }
+/* The panel is Ivory, so the generic Ivory hover/focus icon styles (0,3,0) would make these icons invisible. Explicit list (no :is) for old TV web views. */
+.selectionCommandsPanel .paper-icon-button-light:hover:not(:disabled),
+.selectionCommandsPanel .paper-icon-button-light:active:not(:disabled),
+.selectionCommandsPanel .paper-icon-button-light:focus,
+.selectionCommandsPanel .paper-icon-button-light:focus-visible,
+.selectionCommandsPanel .paper-icon-button-light.show-focus:focus { color: var(--dl-ink); background-color: #0A0A0A1A; outline-color: var(--dl-ink) !important; }
 .mdl-switch__track, .MuiSwitch-track { background-color: #F4F1EA33 !important; }
 .MuiSwitch-colorPrimary.Mui-checked, .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { color: var(--dl-ivory); }
 .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1; }
+/* Checked state for the legacy mdl switch (10.11.11 markup: input:checked + label + trackContainer > track/thumb) and non-primary MUI switches,
+   otherwise the !important track above makes ON look the same as OFF. */
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track,
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1 !important; }
+.MuiSwitch-switchBase.Mui-checked { color: var(--dl-ivory); }
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb { background: var(--dl-ivory); }
 .MuiButton-containedPrimary { background-color: var(--dl-ivory); color: var(--dl-ink); }
+.MuiButton-containedPrimary:hover, .MuiButton-containedPrimary:focus-visible, .MuiButton-containedPrimary.Mui-focusVisible { background-color: #fff !important; color: var(--dl-ink) !important; }
 .MuiPaper-root { background-color: var(--dl-surface); background-image: none; color: var(--dl-ivory); }

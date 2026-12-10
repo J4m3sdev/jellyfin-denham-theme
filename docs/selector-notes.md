@@ -27,3 +27,11 @@ BRITTLE: the wrapper has no id, so the class chain below is copied from the 10.1
 - Stock Dark hard-codes the accent `#00a4dc` in many rules (submit button, selected drawer item, focused inputs, checkboxes, progress bars, tabs, indicators). Each is overridden in `src/`.
 - Headless testing: after signing in, the SPA stays on `#/login` for a while, so navigate straight to `#/home.html`.
 - Drawer: `h3.sidebarHeader`, `.navMenuOption`, `.navMenuOptionText`. Details buttons: `.mainDetailButtons .btnPlay`, `.btnMoreCommands`. There can be several `.btnMoreCommands`, and the first may be hidden.
+
+## Added in v0.1.1 (checked against the 10.11.11 web bundle)
+- Skip intro / outro is `button.skip-button` (an `emby-button`) inside `.skip-button-container`. `.skipIntro` and `.btnSkipSegment` do not exist.
+- Legacy switch markup: `input.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track / .mdl-switch__thumb`.
+- Seek bar: `.mdl-slider-background-flex` is the whole track, `.mdl-slider-background-upper` the buffered range, `.mdl-slider-background-lower` the played part.
+- The video player header is `.skinHeader.osdHeader` (also `.skinHeader-withBackground`); keep it a gradient.
+- Removed as absent from 10.11.11: `.itemTagline`, `.sectionTitle-link`, `.navMenuDivider`, `.osdSliderBubble`, `.skipIntro`, `.btnSkipSegment`.
+- Tiles without art (Live TV, empty libraries) use `.cardImageContainer.defaultCardBackground.defaultCardBackgroundN` with a `.cardImageIcon` material icon.

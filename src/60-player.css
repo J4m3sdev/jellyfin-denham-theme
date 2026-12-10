@@ -10,13 +10,19 @@
 /* seek + volume sliders (MUI / mdl) */
 .mdl-slider-container .mdl-slider, .sliderContainer { color: var(--dl-ivory); }
 .mdl-slider::-webkit-slider-runnable-track { background: #F4F1EA33; }
-.mdl-slider-background-lower, .mdl-slider-background-upper { background-color: #F4F1EA33; }
+/* flex = whole track, upper = buffered range (width set by JS), lower = played */
+.mdl-slider-background-flex { background: #F4F1EA26; }
+.mdl-slider-background-upper { background-color: #F4F1EA66; }
 .mdl-slider::-webkit-slider-thumb { background: var(--dl-ivory); box-shadow: 0 0 0 3px #0A0A0A80; }
+.mdl-slider::-moz-range-thumb { background: var(--dl-ivory); border: 0; box-shadow: 0 0 0 3px #0A0A0A80; }
+.mdl-slider:focus-visible::-webkit-slider-thumb, .mdl-slider.show-focus:focus::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+.mdl-slider:focus-visible::-moz-range-thumb, .mdl-slider.show-focus:focus::-moz-range-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
 .mdl-slider-background-flex .mdl-slider-background-lower { background-color: var(--dl-tint); }
-.sliderBubble, .osdSliderBubble { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 8px; font-family: var(--dl-mono); }
+.sliderBubble { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 8px; font-family: var(--dl-mono); }
 .iconOsdProgressInner { background: var(--dl-ivory); }
-/* Skip intro / outro: Intro Skipper (and any Media Segments provider) uses the core web skip button.
-   Selector to be confirmed against 10.11.11 in slice 3 (see docs/selector-notes.md). */
-.skipIntro, .skip-button, .btnSkipSegment { background: var(--dl-ivory); color: var(--dl-ink); border-radius: var(--dl-radius); font-weight: 600; }
+/* Skip intro / outro: Intro Skipper (and any Media Segments provider) uses the core web skip button,
+   button.skip-button (an emby-button) in 10.11.11. Focus keeps it solid so it does not go translucent on TV. */
+.skip-button { background: var(--dl-ivory); color: var(--dl-ink); border-radius: var(--dl-radius); font-weight: 600; }
+.skip-button:hover, .skip-button:focus-visible, .skip-button.show-focus:focus { background: #fff; color: var(--dl-ink); }
 .upNextContainer, .upNextDialog { background: #0A0A0AE6; border: 1px solid var(--dl-rule); border-radius: 14px; }
 .nowPlayingBar, .appfooter, .playlistSectionButton { background: var(--dl-surface); color: var(--dl-ivory); border-top: 1px solid var(--dl-rule); }

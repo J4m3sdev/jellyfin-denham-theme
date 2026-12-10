@@ -9,6 +9,8 @@
 .emby-select-tv-withcolor:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
 /* Live TV guide */
 .guide-channelHeaderCell:focus, .programCell:focus { background-color: var(--dl-ivory) !important; color: var(--dl-ink) !important; }
+/* muted secondary text would be 2.35:1 on the Ivory focus fill */
+.programCell:focus .programSecondaryTitle, .programCell:focus .guide-programNameCaret { color: var(--dl-ink) !important; }
 .guide-date-tab-button.emby-tab-button-active, .guide-date-tab-button:focus { color: var(--dl-ivory); }
 .programCell-sports, .programCell-movie, .programCell-kids, .programCell-news { background: var(--dl-surface-2) !important; border-left: 3px solid var(--dl-tint); }
 .programCell-active { background: var(--dl-hover) !important; }

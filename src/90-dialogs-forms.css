@@ -17,8 +17,21 @@
 .formDialogHeader { border-bottom: 1px solid var(--dl-rule); }
 .formDialogFooter { border-top: 1px solid var(--dl-rule); }
 .selectionCommandsPanel .paper-icon-button-light { color: var(--dl-ink); }
+/* The panel is Ivory, so the generic Ivory hover/focus icon styles (0,3,0) would make these icons invisible. Explicit list (no :is) for old TV web views. */
+.selectionCommandsPanel .paper-icon-button-light:hover:not(:disabled),
+.selectionCommandsPanel .paper-icon-button-light:active:not(:disabled),
+.selectionCommandsPanel .paper-icon-button-light:focus,
+.selectionCommandsPanel .paper-icon-button-light:focus-visible,
+.selectionCommandsPanel .paper-icon-button-light.show-focus:focus { color: var(--dl-ink); background-color: #0A0A0A1A; outline-color: var(--dl-ink) !important; }
 .mdl-switch__track, .MuiSwitch-track { background-color: #F4F1EA33 !important; }
 .MuiSwitch-colorPrimary.Mui-checked, .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { color: var(--dl-ivory); }
 .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1; }
+/* Checked state for the legacy mdl switch (10.11.11 markup: input:checked + label + trackContainer > track/thumb) and non-primary MUI switches,
+   otherwise the !important track above makes ON look the same as OFF. */
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track,
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1 !important; }
+.MuiSwitch-switchBase.Mui-checked { color: var(--dl-ivory); }
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb { background: var(--dl-ivory); }
 .MuiButton-containedPrimary { background-color: var(--dl-ivory); color: var(--dl-ink); }
+.MuiButton-containedPrimary:hover, .MuiButton-containedPrimary:focus-visible, .MuiButton-containedPrimary.Mui-focusVisible { background-color: #fff !important; color: var(--dl-ink) !important; }
 .MuiPaper-root { background-color: var(--dl-surface); background-image: none; color: var(--dl-ivory); }

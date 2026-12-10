@@ -24,9 +24,10 @@ a:hover { color: var(--dl-ivory); }
 ::-webkit-scrollbar-thumb:horizontal, ::-webkit-scrollbar-thumb:vertical { background: var(--dl-rule); }
 
 /* Section / row headings: sentence case, no tracking (Guidelines p6) */
-.sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-weight: 600; letter-spacing: normal; text-transform: none; }
+.sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-family: var(--dl-ui); font-weight: 600; letter-spacing: normal; text-transform: none; }
+.emby-tab-button, .navMenuOptionText, .pageTitle, .cardText-first { font-family: var(--dl-ui); }
 .sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: 1.5rem; }
-.sectionTitleButton, .sectionTitleContainer a.sectionTitle-link { color: var(--dl-ivory); }
+.sectionTitleButton { color: var(--dl-ivory); }
 
 /* Buttons */
 .emby-button { border-radius: var(--dl-radius); font-weight: 600; text-transform: none; letter-spacing: normal; }
@@ -45,7 +46,9 @@ a:hover { color: var(--dl-ivory); }
 .emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
 .paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
   background: #F4F1EA1A; color: var(--dl-ivory);
-  outline: var(--dl-ring) solid var(--dl-ivory); outline-offset: 2px;
+  /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
+     which silently removed this ring in v0.1.0 */
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
 .button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
