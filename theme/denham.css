@@ -116,8 +116,8 @@ a:hover { color: var(--dl-ivory); }
   background-color: #F4F1EA1A; color: var(--dl-ivory);
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
-/* TV layout: the alphabet picker's plain <button>s and list-view rows never get .show-focus. Only where :focus-visible is
-   unsupported (applies on Chromium 69 and 85, not on 157), so modern browsers are unchanged. */
+/* TV layout: list-view rows and the alphabet picker's plain <button>s get no .show-focus (some rows, e.g. lyrics, do: same ring, harmless).
+   Only where :focus-visible is unsupported (applies on Chromium 69 and 85, not on 157), so modern browsers are unchanged. */
 @supports not selector(:focus-visible) {
   .layout-tv .alphaPickerButton:focus, .layout-tv .listItem:focus {
     background-color: #F4F1EA1A; color: var(--dl-ivory);
