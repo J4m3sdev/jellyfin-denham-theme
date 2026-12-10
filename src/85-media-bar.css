@@ -102,14 +102,19 @@
 
 /* Room for the focus ring: .slide-content clips (overflow: hidden) and the button row is flush with its left and bottom edges,
    so 6px of padding, cancelled by an equal negative margin, grows the clip box without letting text spill. The hero text and
-   buttons don't move; in marquee and plate the slide dots and arrows sit up to 6px lower (the plugin's positionDots() places
-   them below the .slide-content box, which now includes the padding).
+   buttons don't move.
    The ring needs 5px (3px ring + 2px offset). Same in classic, marquee and plate, desktop and TV (TV plate is top-anchored:
    the padding then just extends the box down). content-box so the padding adds to the plugin's widths instead of eating them.
    Not on portrait phones: the marquee panel there has its own 1.15rem padding, and the other layouts recenter it with
-   transforms. */
+   transforms.
+   Marquee and plate: the plugin's positionDots() sets an inline top on the dots and arrows, measured from the .slide-content
+   bottom, which the padding moves 6px down; margin-top: -6px moves them back (the plugin writes only top/bottom/transform).
+   When the gap to the Home rows is what limits that spacing, its halved gap loses 3px, so the dots and arrows can sit up to
+   3px higher than stock, still at least 2px below the buttons. Classic is untouched (positionDots() returns early there). */
 @media not all and (max-width: 767px) and (orientation: portrait) {
   #slides-container .slide-content { box-sizing: content-box; padding: 0 6px 6px; margin: 0 -6px -6px; }
+  #slides-container.layout-marquee .dots-container, #slides-container.layout-plate .dots-container,
+  #slides-container.layout-marquee .arrow, #slides-container.layout-plate .arrow { margin-top: -6px; }
 }
 
 /* Focus: the theme's Ivory ring on keyboard / remote focus. !important because the plugin's TV layout sets outline:none

@@ -15,8 +15,9 @@
 /* Round hairline header buttons (mockup .ico). Not in the video player (.osdHeader), where they sit over the picture. */
 .skinHeader:not(.osdHeader) .headerRight .headerButton { border: 1px solid var(--dl-rule); border-radius: 50%; margin: 0 .3rem; color: var(--dl-muted); }
 .skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
-.skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
 .skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
+/* own rule: an unsupported :focus-visible must not void the line above (same for the tab label below) */
+.skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
 /* No round hairline on the header user (avatar) button */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
