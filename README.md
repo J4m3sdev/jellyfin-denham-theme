@@ -6,7 +6,7 @@ A dark, token-driven theme for the Jellyfin web client, in the Denham Labs brand
 |---|---|---|
 | ![login](docs/screenshots/login.png) | ![details](docs/screenshots/details.png) | ![loading](docs/screenshots/loading.gif) |
 
-What it styles: home and library cards, header and drawer, **details page with the item's own Backdrop image full-bleed under an Ink scrim**, player controls, sign-in (horizontal wordmark), a branded loader (the animated D_ icon), dialogs, menus and forms. If a title has no backdrop, the page falls back to a brand still. A Media Bar skin is included but inert until that plugin is installed.
+What it styles: home and library cards, header and drawer, **details page with the item's own Backdrop image full-bleed under an Ink scrim**, player controls, sign-in (horizontal wordmark), a branded loader (the animated D_ icon), dialogs, menus and forms. If a title has no backdrop, the page falls back to a brand still. Home gets a brand still behind its rows. An optional Media Bar hero skin is included; it does nothing until that plugin is installed.
 
 Native apps (Android TV, iOS, etc.) ignore web CSS. This themes the web client only.
 
@@ -15,15 +15,26 @@ Native apps (Android TV, iOS, etc.) ignore web CSS. This themes the web client o
 Dashboard, then **Branding**, then **Custom CSS code**. Paste:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.1.3/theme/denham.css");
+@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.2.0/theme/denham.css");
 /* Optional fallback, see fallback/inline-fallback.css */
 ```
 
 `@import` has to be the first line. Paste the contents of [`fallback/inline-fallback.css`](fallback/inline-fallback.css) under it, so the page still opens in Ink and Ivory if the CDN is slow or down. Save, then hard-refresh the browser (Ctrl or Cmd + Shift + R).
 
-Pin the version in the URL (`@v0.1.3`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
+Pin the version in the URL (`@v0.2.0`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
 
 Optional: for sign-in, set **Dashboard > Branding > Login disclaimer** to your own one-liner. The theme styles it in mono under the form.
+
+### Media Bar (optional)
+
+The theme works without it. To get a hero slideshow at the top of Home, styled to match:
+
+1. On **Jellyfin 10.11.11**, add `https://www.iamparadox.dev/jellyfin/plugins/manifest.json` as a plugin repository (Dashboard > Plugins).
+2. Install **File Transformation 3.0.3.0** and **Media Bar 3.0.2.0** from it.
+3. Restart the server once.
+4. In the Media Bar settings, set **Enable trailers** off (the settings gear on the hero itself calls it **Trailers**).
+
+A title with no backdrop shows a brand still in the hero instead of an empty black panel.
 
 ### Backdrops
 
@@ -42,7 +53,7 @@ This repository is public so the CDN can serve it with no login. That means the 
 ## Layout
 
 ```
-src/            numbered section files, edited by hand (tokens, fonts, base, header, cards, library, details, player, login, loading, media bar, dialogs)
+src/            numbered section files, edited by hand (tokens, fonts, base, header, cards, home art, library, details, player, login, loading, media bar, dialogs)
 theme/          GENERATED denham.css plus fonts/ and img/ (this is what gets served)
 fallback/       small inline fallback block
 tools/          build.py (src -> theme/denham.css), plus test helpers

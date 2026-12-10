@@ -1,0 +1,20 @@
+/* ============================ HOME ART: the Thinker still behind the Home rows ============================
+   Painted on stock .backgroundContainer: position fixed, no z-index, earlier in the DOM than the page content and than
+   Media Bar's #slides-container (a later child of <body>), so it stays behind the hero and the card rows. Not raised here.
+   Only when it is not .withBackdrop: if Display > Backdrops (or Media Bar's "Sync page backdrop") is on, the title's art
+   goes there with .withBackdrop and wins.
+   Home only: Jellyfin keeps cached pages in the DOM and hides inactive ones with .hide, so :has() on the visible #indexPage.
+   Browsers without :has() (Chromium < 105 TV web views): Home stays plain Ink, no art.
+   TV layout (html.layout-tv) gets the same rule: the layer is already fixed, so no background-attachment or parallax.
+   Ink cover: about 90% on the left (row titles), easing to about 70% on the right where the figure sits. */
+@supports selector(:has(*)) {
+  html:has(#indexPage:not(.hide)) .backgroundContainer:not(.withBackdrop) {
+    background-color: var(--dl-ink);   /* what shows if the still fails to load */
+    background-image:
+      linear-gradient(to right, rgba(10,10,10,.92) 0%, rgba(10,10,10,.86) 40%, rgba(10,10,10,.72) 70%, rgba(10,10,10,.66) 100%),
+      url("img/thinker.webp");
+    background-position: 0 0, right bottom;
+    background-size: auto, cover;
+    background-repeat: no-repeat;
+  }
+}

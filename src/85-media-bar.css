@@ -1,16 +1,127 @@
-/* ============================ MEDIA BAR (slice 2; inert until the plugin is installed) ============================
-   The Media Bar plugin ships MakD's slideshow stylesheet, which sets --slideshow-font: "Archivo Narrow".
-   Brand Guidelines v3 p6: never use a condensed or narrow face. These overrides re-skin it with Sora / Ink / Ivory.
-   Selectors (#slides-container, .backdrop, .gradient-overlay, .plot, .dot...) are from slideshowpure.css v6.1.5. */
+/* ============================ MEDIA BAR HERO (inert until the plugin is installed) ============================
+   Written against Media Bar 3.0.2.0 (slideshowpure.css, "Jellyfin Slideshow by M0RPH3US v6.1.3") on Jellyfin 10.11.11.
+   Its stylesheet is a <link> in <head>, before Custom CSS, so a rule here with equal specificity wins by order.
+   Every selector below exists in that stylesheet or its slide markup. Layout geometry (positions, heights, widths) is untouched.
+   Brand Guidelines v3 p6: no condensed or narrow faces, sentence case, normal letter spacing. */
 :root {
-  --slideshow-font: "Sora", system-ui, sans-serif;
-  --plate: #131313;
-  --plate-accent: #A39E94;
+  --slideshow-font: var(--dl-ui);   /* stock: "Archivo Narrow" */
+  --plate: var(--dl-ink);
+  --plate-accent: var(--dl-muted);
 }
-#slides-container { font-family: var(--dl-ui); }
-#slides-container .plot, #slides-container .plot-container { color: #F4F1EAD9; }
-#slides-container .dot { background: #F4F1EA40; }
-#slides-container .dot.active { background: var(--dl-ivory); }
-#slides-container .play-button, #slides-container .detail-button, #slides-container .favorite-button { border-radius: var(--dl-radius); font-family: var(--dl-ui); }
-#slides-container .spec-value, #slides-container .spec-label, #slides-container .plate-eyebrow { font-family: var(--dl-mono); }
-#slides-container .community-rating-star, #slides-container .plate-eyebrow { color: var(--dl-tint); }
+/* Plate layout: the plugin writes a per-title --plate / --plate-accent inline on the container and on each slide,
+   so only !important keeps the panel Ink */
+#slides-container, #slides-container .slide { --plate: var(--dl-ink) !important; --plate-accent: var(--dl-muted) !important; }
+
+/* Fonts the stylesheet hard-codes instead of using --slideshow-font */
+#slides-container .runTime, #slides-container .date { font-family: var(--dl-ui); }   /* classic layout */
+.ss-settings { font-family: var(--dl-ui); }
+#slides-container.layout-marquee .spec-line,
+#slides-container.layout-plate .plate-eyebrow,
+#slides-container.layout-plate .spec-label,
+#slides-container .age-rating { font-family: var(--dl-mono); letter-spacing: normal; text-transform: none; }
+#slides-container.layout-marquee .spec-cert { letter-spacing: normal; }
+/* Classic layout rating badge (stock: solid white with black text): the same hairline badge as .spec-cert */
+#slides-container .age-rating {
+  background: transparent; color: var(--dl-ivory); border: 1px solid #F4F1EA80; border-radius: 3px; padding: .1em .45em;
+}
+#slides-container .featured-content { font-family: var(--dl-mono); } /* type label ("Movie"); the plugin keeps it hidden */
+.ss-set-value { font-family: var(--dl-mono); }
+.ss-settings-head h2, .ss-set-note { letter-spacing: normal; text-transform: none; }
+
+/* Text: Ivory instead of pure white */
+#slides-container .slide-content, #slides-container .genre, #slides-container .info-container,
+#slides-container.layout-plate .spec-value { color: var(--dl-ivory); }
+#slides-container.layout-marquee .spec-line { color: #F4F1EAE0; }
+#slides-container .slide-content .plot { color: #F4F1EABF; }
+
+/* Hero surfaces: Ink, fading to solid Ink at the bottom so the hero runs into the Home rows.
+   --slideshow-bottom-fade is a mask (alpha only, its #000 paints nothing), so it is left alone. */
+#slides-container .backdrop-overlay { background-color: #0A0A0A33; }
+#slides-container .gradient-overlay {
+  background: var(--dl-hero-fade),
+    linear-gradient(100deg, rgba(10,10,10,.82) 0%, rgba(10,10,10,.5) 32%, rgba(10,10,10,0) 68%);
+}
+#slides-container.layout-plate .gradient-overlay {   /* the Ink plate already covers the text side */
+  background: var(--dl-hero-fade),
+    linear-gradient(130deg, rgba(10,10,10,.25) 10%, rgba(10,10,10,.12) 34%, rgba(10,10,10,0) 100%);
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  #slides-container.layout-marquee .slide-content { background: #0A0A0A8F; border-color: #F4F1EA21; }
+}
+
+/* FALLBACK: Athena shows for titles with no backdrop (broken 404 img.backdrop, empty hero), and for a backdrop that fails to load
+   while the plugin's blur placeholder is on (the default): only then does it add .image-failed. The plugin puts tag= in the src
+   of every real backdrop (a missing one is /Backdrop/0?quality=60), so a real backdrop never shows the still while it loads
+   (.awaiting-image), fades in, or after a trailer. Ink stays if the still fails to load. Also dropped while a trailer plays
+   (this container paints above it).
+   Without :has() the hero keeps stock behavior (black for titles with no backdrop). */
+@supports selector(:has(*)) {
+  #slides-container .slide:not(:has(.video-container.active)):not(:has(img.backdrop[src*="tag="]:not(.image-failed))) .backdrop-container {
+    background-color: var(--dl-ink);
+    background-image:
+      linear-gradient(to right, rgba(10,10,10,.7) 0%, rgba(10,10,10,.3) 50%, rgba(10,10,10,0) 100%),
+      url("img/athena.webp");
+    background-position: 0 0, right center;
+    background-size: auto, cover;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Buttons: Play like the theme's .btnPlay; Details / Favorite as hairline Ink buttons */
+#slides-container .button-container .play-button {
+  background: var(--dl-ivory); color: var(--dl-ink); border: 0; border-radius: var(--dl-radius);
+}
+#slides-container .button-container .play-button:hover { background: #fff; }
+#slides-container .button-container .detail-button,
+#slides-container .button-container .favorite-button {
+  background: #0A0A0A73; color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: var(--dl-radius);
+}
+#slides-container .button-container .detail-button:hover,
+#slides-container .button-container .favorite-button:hover { background: #0A0A0AB3; border-color: var(--dl-edge-hover); }
+/* Favorited: stock red; the brand kit has no status colors, so the tint (as for rated items elsewhere in the theme) */
+#slides-container .button-container .favorite-button.favorited { color: var(--dl-tint); border-color: var(--dl-tint); }
+
+/* Arrows, dots, spec rail, rating star */
+#slides-container .arrow { background: #0A0A0A6B; border-color: #F4F1EA47; color: var(--dl-ivory); }
+#slides-container .arrow:hover { background: #0A0A0AB8; border-color: #F4F1EA99; }
+#slides-container .dots-container .dot { background-color: #F4F1EA66; }
+#slides-container .dots-container .dot.active { background-color: var(--dl-ivory); }
+#slides-container.layout-marquee .spec-rail { background: #F4F1EA38; }
+#slides-container.layout-marquee .spec-progress { background: var(--dl-tint); }
+#slides-container .community-rating-star,
+#slides-container.layout-marquee .spec-item .community-rating-star { color: var(--dl-tint); }
+
+/* Settings panel and the plugin's load screen: Ink, Ivory, tint (stock uses #2f81f7 blue) */
+.ss-settings { background: #0A0A0AD9; }
+.ss-switch:checked { background: var(--dl-tint); }
+.ss-range { accent-color: var(--dl-tint); }
+.ss-choice-btn.is-active { background: var(--dl-ivory); color: var(--dl-ink); }
+.bar-loading { background-color: var(--dl-ink); }
+.bar-loading .progress-bar { background: var(--dl-ivory); }
+.bar-loading .unfilled-bar { background: var(--dl-stone); }
+
+/* Room for the focus ring: .slide-content clips (overflow: hidden) and the button row is flush with its left and bottom edges,
+   so 6px of padding, cancelled by an equal negative margin, grows the clip box without letting text spill. The hero text and
+   buttons don't move; in marquee and plate the slide dots and arrows sit up to 6px lower (the plugin's positionDots() places
+   them below the .slide-content box, which now includes the padding).
+   The ring needs 5px (3px ring + 2px offset). Same in classic, marquee and plate, desktop and TV (TV plate is top-anchored:
+   the padding then just extends the box down). content-box so the padding adds to the plugin's widths instead of eating them.
+   Not on portrait phones: the marquee panel there has its own 1.15rem padding, and the other layouts recenter it with
+   transforms. */
+@media not all and (max-width: 767px) and (orientation: portrait) {
+  #slides-container .slide-content { box-sizing: content-box; padding: 0 6px 6px; margin: 0 -6px -6px; }
+}
+
+/* Focus: the theme's Ivory ring on keyboard / remote focus. !important because the plugin's TV layout sets outline:none
+   and draws a box-shadow ring instead. Opacity 1 so the ring is not drawn at the controls' resting 30% opacity. */
+#slides-container .play-button:focus-visible, #slides-container .detail-button:focus-visible,
+#slides-container .favorite-button:focus-visible, #slides-container .arrow:focus-visible,
+#slides-container .pause-button:focus-visible, #slides-container .ss-settings-toggle:focus-visible {
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important; box-shadow: none !important; opacity: 1;
+}
+/* TV layout: focus only ever comes from the remote, and these plain buttons never get Jellyfin's .show-focus */
+.layout-tv #slides-container .play-button:focus, .layout-tv #slides-container .detail-button:focus,
+.layout-tv #slides-container .favorite-button:focus, .layout-tv #slides-container .arrow:focus,
+.layout-tv #slides-container .pause-button:focus, .layout-tv #slides-container .ss-settings-toggle:focus {
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important; box-shadow: none !important; opacity: 1;
+}
