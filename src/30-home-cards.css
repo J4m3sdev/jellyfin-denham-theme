@@ -36,22 +36,17 @@
 }
 
 /* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
-   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used.
-   :focus-visible rules are separate twins: older TV browsers drop a whole list that contains it. */
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox {
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
-  border-color: var(--dl-ivory) !important;
-  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
-}
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
-.card.show-focus:focus .cardBox { transform: scale(1.04); }
-.card:focus-visible .cardBox { transform: scale(1.04); }
+.card.show-focus:focus .cardBox, .card:focus-visible .cardBox { transform: scale(1.04); }
 /* Cards whose focusable element is the inner image button (some list and search cards) */
 @supports selector(:has(*)) {
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox.visualCardBox,

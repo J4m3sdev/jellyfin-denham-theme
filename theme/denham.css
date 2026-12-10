@@ -99,22 +99,17 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
 
 /* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only.
-   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set.
-   The :focus-visible twins are separate rules: older TV browsers drop a whole list that contains it. */
+   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set. */
 .emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
-.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
+.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
+.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
   background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: keep any background-image on the button */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
-.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
-.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
-  background-color: #F4F1EA1A; color: var(--dl-ivory);
-  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
-}
-.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
-.button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
+.button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
 /* Progress, indicators, checkboxes */
 .itemProgressBar { background: #F4F1EA33; }
@@ -158,7 +153,7 @@ a:hover { color: var(--dl-ivory); }
 .headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
 .emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
 .emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
-.emby-tabs-slider .emby-tab-button { border-radius: 0; } /* flat underline: .emby-button's radius would curve it */
+.emby-tabs-slider .emby-tab-button-active { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } /* flat underline; focus rings keep the radius */
 
 .mainDrawer, .drawer-open { background-color: var(--dl-ink); border-right: 1px solid var(--dl-rule); }
 .navMenuOption { color: var(--dl-muted); border-radius: var(--dl-radius); margin: 2px 8px; }
@@ -210,22 +205,17 @@ a:hover { color: var(--dl-ivory); }
 }
 
 /* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
-   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used.
-   :focus-visible rules are separate twins: older TV browsers drop a whole list that contains it. */
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox {
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
-  border-color: var(--dl-ivory) !important;
-  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
-}
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
-.card.show-focus:focus .cardBox { transform: scale(1.04); }
-.card:focus-visible .cardBox { transform: scale(1.04); }
+.card.show-focus:focus .cardBox, .card:focus-visible .cardBox { transform: scale(1.04); }
 /* Cards whose focusable element is the inner image button (some list and search cards) */
 @supports selector(:has(*)) {
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox.visualCardBox,
@@ -483,8 +473,7 @@ a:hover { color: var(--dl-ivory); }
   .mdlSpinnerActive .mdl-spinner__layer-1, .mdl-spinner__layer-1 { animation: none; }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
-  .card .cardBox, .card:hover .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
-  .card:focus-visible .cardBox { transition: none; transform: none; } /* own rule, see 30-home-cards.css */
+  .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
   .progressring-spiner { animation: none; }
   .backdropImage { transition: none; }

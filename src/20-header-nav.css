@@ -27,7 +27,7 @@
 .headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
 .emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
 .emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
-.emby-tabs-slider .emby-tab-button { border-radius: 0; } /* flat underline: .emby-button's radius would curve it */
+.emby-tabs-slider .emby-tab-button-active { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } /* flat underline; focus rings keep the radius */
 
 .mainDrawer, .drawer-open { background-color: var(--dl-ink); border-right: 1px solid var(--dl-rule); }
 .navMenuOption { color: var(--dl-muted); border-radius: var(--dl-radius); margin: 2px 8px; }
