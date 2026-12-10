@@ -524,8 +524,13 @@ a:hover { color: var(--dl-ivory); }
 .ss-settings { font-family: var(--dl-ui); }
 #slides-container.layout-marquee .spec-line,
 #slides-container.layout-plate .plate-eyebrow,
-#slides-container.layout-plate .spec-label { font-family: var(--dl-mono); letter-spacing: normal; text-transform: none; }
+#slides-container.layout-plate .spec-label,
+#slides-container .age-rating { font-family: var(--dl-mono); letter-spacing: normal; text-transform: none; }
 #slides-container.layout-marquee .spec-cert { letter-spacing: normal; }
+/* Classic layout rating badge (stock: solid white with black text): the same hairline badge as .spec-cert */
+#slides-container .age-rating {
+  background: transparent; color: var(--dl-ivory); border: 1px solid #F4F1EA80; border-radius: 3px; padding: .1em .45em;
+}
 #slides-container .featured-content { font-family: var(--dl-mono); } /* type label ("Movie"); the plugin keeps it hidden */
 .ss-set-value { font-family: var(--dl-mono); }
 .ss-settings-head h2, .ss-set-note { letter-spacing: normal; text-transform: none; }
@@ -551,12 +556,13 @@ a:hover { color: var(--dl-ivory); }
   #slides-container.layout-marquee .slide-content { background: #0A0A0A8F; border-color: #F4F1EA21; }
 }
 
-/* FALLBACK: a title with no backdrop gets a broken (404) img.backdrop and an empty hero. The container under the img gets the
-   Athena still, so a real backdrop covers it and the still shows only when there is none. Ink stays if the still fails to load.
-   Needs :has() because the container paints above the trailer layer: it is dropped while a trailer plays.
+/* FALLBACK: a title with no backdrop gets a broken (404) img.backdrop and an empty hero; that slide's container gets the Athena
+   still. Only then: the plugin puts tag= in the src of every real backdrop (a missing one is /Backdrop/0?quality=60), so slides
+   with a real backdrop never show the still while it loads (.awaiting-image), fades in, or after a trailer, unless it fails
+   (.image-failed). Ink stays if the still fails to load. Also dropped while a trailer plays (this container paints above it).
    Without :has() the hero keeps stock behavior (black for titles with no backdrop). */
 @supports selector(:has(*)) {
-  #slides-container .slide:not(:has(.video-container.active)) .backdrop-container {
+  #slides-container .slide:not(:has(.video-container.active)):not(:has(img.backdrop[src*="tag="]:not(.image-failed))) .backdrop-container {
     background-color: var(--dl-ink);
     background-image:
       linear-gradient(to right, rgba(10,10,10,.7) 0%, rgba(10,10,10,.3) 50%, rgba(10,10,10,0) 100%),
@@ -599,6 +605,16 @@ a:hover { color: var(--dl-ivory); }
 .bar-loading { background-color: var(--dl-ink); }
 .bar-loading .progress-bar { background: var(--dl-ivory); }
 .bar-loading .unfilled-bar { background: var(--dl-stone); }
+
+/* Room for the focus ring: .slide-content clips (overflow: hidden) and the button row is flush with its left and bottom edges,
+   so 6px of padding, cancelled by an equal negative margin, grows the clip box without moving anything or letting text spill.
+   The ring needs 5px (3px ring + 2px offset). Same in classic, marquee and plate, desktop and TV (TV plate is top-anchored:
+   the padding then just extends the box down). content-box so the padding adds to the plugin's widths instead of eating them.
+   Not on portrait phones: the marquee panel there has its own 1.15rem padding, and the other layouts recenter it with
+   transforms. */
+@media not all and (max-width: 767px) and (orientation: portrait) {
+  #slides-container .slide-content { box-sizing: content-box; padding: 0 6px 6px; margin: 0 -6px -6px; }
+}
 
 /* Focus: the theme's Ivory ring on keyboard / remote focus. !important because the plugin's TV layout sets outline:none
    and draws a box-shadow ring instead. Opacity 1 so the ring is not drawn at the controls' resting 30% opacity. */

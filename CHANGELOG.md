@@ -5,7 +5,7 @@ Media Bar hero skin and brand art on Home.
 
 Added
 - Home shows the Thinker still behind its rows, under an Ink gradient (heavier on the left where the row titles are). It sits behind the Media Bar hero and the cards. If Jellyfin's own backdrops are on, the title's art is shown instead. Browsers without `:has()` keep a plain Ink Home.
-- Media Bar hero: a title with no backdrop shows the Athena still instead of an empty black panel. It is turned off while a trailer plays.
+- Media Bar hero: a title with no backdrop, or whose backdrop fails to load, shows the Athena still instead of an empty black panel. Titles with a backdrop never show it, not even while their image loads or fades in. It is off while a trailer plays. Needs `:has()`; without it the hero stays stock.
 - README: a short Media Bar section (which plugins and versions, one restart, trailers off).
 
 Changed
@@ -14,7 +14,8 @@ Changed
 - Media Bar panels, overlays, arrows and settings panel are Ink. The hero fades to solid Ink at the bottom so it runs into the Home rows.
 - Media Bar buttons: Play is solid Ivory with Ink text; Details and Favorite are hairline Ink buttons with Ivory icons. All use the theme's corner radius. Favorited and the rating star use the tint instead of red and gold.
 - Media Bar dots are soft Ivory with the active one full Ivory; the slide progress line is the tint.
-- Media Bar buttons, arrows, pause and settings get the theme's Ivory focus ring on keyboard and TV remote focus.
+- Media Bar buttons, arrows, pause and settings get the theme's Ivory focus ring on keyboard and TV remote focus. The hero's text block gets 6px of room (cancelled by a negative margin, so nothing moves) so the ring on Play, Details and Favorite is no longer cut off at the left and bottom. Not on portrait phones.
+- Media Bar classic layout: the rating badge uses JetBrains Mono and the same hairline badge look as the spec line's rating.
 - ASSETS.md: Athena and Thinker are now in use; Apollo, Atlas and Nike stay reserved.
 - README pins `@v0.2.0`.
 
