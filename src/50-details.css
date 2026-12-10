@@ -63,7 +63,10 @@
 .itemDetailPage .btnPlay .detailButton-icon, .itemDetailPage .btnResume .detailButton-icon { color: var(--dl-ink); }
 .itemDetailPage .btnPlay:hover, .itemDetailPage .btnResume:hover { background: #fff; }
 /* Keep Play/Resume solid Ivory on remote/keyboard focus: the generic .emby-button.show-focus:focus (0,3,0) would make it translucent with a black icon */
-.itemDetailPage .btnPlay.show-focus:focus, .itemDetailPage .btnResume.show-focus:focus,
+.itemDetailPage .btnPlay.show-focus:focus, .itemDetailPage .btnResume.show-focus:focus {
+  background: var(--dl-ivory); color: var(--dl-ink); outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+/* own rule: an unsupported :focus-visible must not void the TV rule above, or old TVs get the translucent generic focus */
 .itemDetailPage .btnPlay:focus-visible, .itemDetailPage .btnResume:focus-visible {
   background: var(--dl-ivory); color: var(--dl-ink); outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }

@@ -15,13 +15,13 @@ Native apps (Android TV, iOS, etc.) ignore web CSS. This themes the web client o
 Dashboard, then **Branding**, then **Custom CSS code**. Paste:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.2.0/theme/denham.css");
+@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.2.1/theme/denham.css");
 /* Optional fallback, see fallback/inline-fallback.css */
 ```
 
 `@import` has to be the first line. Paste the contents of [`fallback/inline-fallback.css`](fallback/inline-fallback.css) under it, so the page still opens in Ink and Ivory if the CDN is slow or down. Save, then hard-refresh the browser (Ctrl or Cmd + Shift + R).
 
-Pin the version in the URL (`@v0.2.0`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
+Pin the version in the URL (`@v0.2.1`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
 
 Optional: for sign-in, set **Dashboard > Branding > Login disclaimer** to your own one-liner. The theme styles it in mono under the form.
 
@@ -62,6 +62,7 @@ ASSETS.md       where every color, font, logo and image came from
 ```
 
 Rebuild after editing `src/`: `python3 tools/build.py`. Never edit `theme/denham.css` by hand.
+Then run `python3 tools/check_focus_visible.py`: it fails if a rule puts `:focus-visible` in the same selector list as other selectors (older TV browsers drop the whole rule).
 
 ## Testing
 

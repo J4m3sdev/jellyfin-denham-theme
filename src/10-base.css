@@ -40,17 +40,29 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
 
 /* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only.
-   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set. */
+   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set.
+   :focus-visible selectors get their own rule, everywhere in the theme: old TV web views (Chromium < 86) drop a whole
+   selector list that contains it, which would take the .show-focus:focus TV selectors with it. Same declarations, adjacent. */
 .emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
-.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
-.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
-.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
   background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: keep any background-image on the button */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
-.button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
+.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
+.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
+  background-color: #F4F1EA1A; color: var(--dl-ivory);
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+/* TV layout, old web views: the alphabet picker's plain <button>s and list-view rows are not emby-buttons, so they never get
+   .show-focus. Scoped to .layout-tv so a desktop mouse click never shows the ring. */
+.layout-tv .alphaPickerButton:focus, .layout-tv .listItem:focus {
+  background-color: #F4F1EA1A; color: var(--dl-ivory);
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
+.button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
 /* Progress, indicators, checkboxes */
 .itemProgressBar { background: #F4F1EA33; }

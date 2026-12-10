@@ -101,17 +101,29 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus { color: var(--dl-ivory); }
 
 /* Focus: the TV launcher's ivory ring (ShelfFocus.kt), applied to keyboard / remote focus only.
-   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set. */
+   .show-focus is Jellyfin's own keyboard-mode class; :focus-visible covers browsers and paths where it is not set.
+   :focus-visible selectors get their own rule, everywhere in the theme: old TV web views (Chromium < 86) drop a whole
+   selector list that contains it, which would take the .show-focus:focus TV selectors with it. Same declarations, adjacent. */
 .emby-button.show-focus:focus, .navMenuOption.show-focus:focus, .emby-tab-button.show-focus:focus,
-.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
-.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
-.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
+.paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus {
   background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: keep any background-image on the button */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
-.button-submit.show-focus:focus, .button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
+.emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
+.paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
+  background-color: #F4F1EA1A; color: var(--dl-ivory);
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+/* TV layout, old web views: the alphabet picker's plain <button>s and list-view rows are not emby-buttons, so they never get
+   .show-focus. Scoped to .layout-tv so a desktop mouse click never shows the ring. */
+.layout-tv .alphaPickerButton:focus, .layout-tv .listItem:focus {
+  background-color: #F4F1EA1A; color: var(--dl-ivory);
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+.button-submit.show-focus:focus { background: var(--dl-ivory); color: var(--dl-ink); }
+.button-submit:focus-visible { background: var(--dl-ivory); color: var(--dl-ink); }
 
 /* Progress, indicators, checkboxes */
 .itemProgressBar { background: #F4F1EA33; }
@@ -143,8 +155,9 @@ a:hover { color: var(--dl-ivory); }
 /* Round hairline header buttons (mockup .ico). Not in the video player (.osdHeader), where they sit over the picture. */
 .skinHeader:not(.osdHeader) .headerRight .headerButton { border: 1px solid var(--dl-rule); border-radius: 50%; margin: 0 .3rem; color: var(--dl-muted); }
 .skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
-.skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
 .skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
+/* own rule: an unsupported :focus-visible must not void the line above (same for the tab label below) */
+.skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
 /* No round hairline on the header user (avatar) button */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
@@ -207,18 +220,25 @@ a:hover { color: var(--dl-ivory); }
 }
 
 /* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
-   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used.
+   Each :focus-visible list is its own rule right after its .show-focus twin: old TV web views drop a whole list containing it. */
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
+  border-color: var(--dl-ivory) !important;
+  outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
+}
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
-.card.show-focus:focus .cardBox, .card:focus-visible .cardBox { transform: scale(1.04); }
-/* Cards whose focusable element is the inner image button (some list and search cards) */
+.card.show-focus:focus .cardBox { transform: scale(1.04); }
+.card:focus-visible .cardBox { transform: scale(1.04); }
+/* Cards whose focusable element is the inner image button (some list and search cards).
+   The :has() argument lists mix :focus-visible and .show-focus:focus but are left as is: every engine with :has() also has
+   :focus-visible, and older ones skip this whole @supports block anyway. Each top-level selector contains :focus-visible. */
 @supports selector(:has(*)) {
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox.visualCardBox,
   .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable {
@@ -369,7 +389,10 @@ a:hover { color: var(--dl-ivory); }
 .itemDetailPage .btnPlay .detailButton-icon, .itemDetailPage .btnResume .detailButton-icon { color: var(--dl-ink); }
 .itemDetailPage .btnPlay:hover, .itemDetailPage .btnResume:hover { background: #fff; }
 /* Keep Play/Resume solid Ivory on remote/keyboard focus: the generic .emby-button.show-focus:focus (0,3,0) would make it translucent with a black icon */
-.itemDetailPage .btnPlay.show-focus:focus, .itemDetailPage .btnResume.show-focus:focus,
+.itemDetailPage .btnPlay.show-focus:focus, .itemDetailPage .btnResume.show-focus:focus {
+  background: var(--dl-ivory); color: var(--dl-ink); outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
+}
+/* own rule: an unsupported :focus-visible must not void the TV rule above, or old TVs get the translucent generic focus */
 .itemDetailPage .btnPlay:focus-visible, .itemDetailPage .btnResume:focus-visible {
   background: var(--dl-ivory); color: var(--dl-ink); outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
 }
@@ -398,15 +421,19 @@ a:hover { color: var(--dl-ivory); }
 .mdl-slider-background-upper { background-color: #F4F1EA66; }
 .mdl-slider::-webkit-slider-thumb { background: var(--dl-ivory); box-shadow: 0 0 0 3px #0A0A0A80; }
 .mdl-slider::-moz-range-thumb { background: var(--dl-ivory); border: 0; box-shadow: 0 0 0 3px #0A0A0A80; }
-.mdl-slider:focus-visible::-webkit-slider-thumb, .mdl-slider.show-focus:focus::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
-.mdl-slider:focus-visible::-moz-range-thumb, .mdl-slider.show-focus:focus::-moz-range-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+/* :focus-visible selectors in their own rules (here and on the skip button): old TV web views drop a whole list containing it */
+.mdl-slider.show-focus:focus::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+.mdl-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+.mdl-slider.show-focus:focus::-moz-range-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
+.mdl-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--dl-ink), 0 0 0 5px var(--dl-ivory); }
 .mdl-slider-background-flex .mdl-slider-background-lower { background-color: var(--dl-tint); }
 .sliderBubble { background: var(--dl-surface-2); color: var(--dl-ivory); border: 1px solid var(--dl-rule); border-radius: 8px; font-family: var(--dl-mono); }
 .iconOsdProgressInner { background: var(--dl-ivory); }
 /* Skip intro / outro: Intro Skipper (and any Media Segments provider) uses the core web skip button,
    button.skip-button (an emby-button) in 10.11.11. Focus keeps it solid so it does not go translucent on TV. */
 .skip-button { background: var(--dl-ivory); color: var(--dl-ink); border-radius: var(--dl-radius); font-weight: 600; }
-.skip-button:hover, .skip-button:focus-visible, .skip-button.show-focus:focus { background: #fff; color: var(--dl-ink); }
+.skip-button:hover, .skip-button.show-focus:focus { background: #fff; color: var(--dl-ink); }
+.skip-button:focus-visible { background: #fff; color: var(--dl-ink); }
 .upNextContainer, .upNextDialog { background: #0A0A0AE6; border: 1px solid var(--dl-rule); border-radius: 14px; }
 .nowPlayingBar, .appfooter, .playlistSectionButton { background: var(--dl-surface); color: var(--dl-ivory); border-top: 1px solid var(--dl-rule); }
 
@@ -497,7 +524,8 @@ a:hover { color: var(--dl-ivory); }
   .mdlSpinnerActive .mdl-spinner__layer-1, .mdl-spinner__layer-1 { animation: none; }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
-  .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
+  .card .cardBox, .card:hover .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
+  .card:focus-visible .cardBox { transition: none; transform: none; } /* own rule, see 30-home-cards.css */
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
   .progressring-spiner { animation: none; }
   .backdropImage { transition: none; }
@@ -609,14 +637,19 @@ a:hover { color: var(--dl-ivory); }
 
 /* Room for the focus ring: .slide-content clips (overflow: hidden) and the button row is flush with its left and bottom edges,
    so 6px of padding, cancelled by an equal negative margin, grows the clip box without letting text spill. The hero text and
-   buttons don't move; in marquee and plate the slide dots and arrows sit up to 6px lower (the plugin's positionDots() places
-   them below the .slide-content box, which now includes the padding).
+   buttons don't move.
    The ring needs 5px (3px ring + 2px offset). Same in classic, marquee and plate, desktop and TV (TV plate is top-anchored:
    the padding then just extends the box down). content-box so the padding adds to the plugin's widths instead of eating them.
    Not on portrait phones: the marquee panel there has its own 1.15rem padding, and the other layouts recenter it with
-   transforms. */
+   transforms.
+   Marquee and plate: the plugin's positionDots() sets an inline top on the dots and arrows, measured from the .slide-content
+   bottom, which the padding moves 6px down; margin-top: -6px moves them back (the plugin writes only top/bottom/transform).
+   When the gap to the Home rows is what limits that spacing, its halved gap loses 3px, so the dots and arrows can sit up to
+   3px higher than stock, still at least 2px below the buttons. Classic is untouched (positionDots() returns early there). */
 @media not all and (max-width: 767px) and (orientation: portrait) {
   #slides-container .slide-content { box-sizing: content-box; padding: 0 6px 6px; margin: 0 -6px -6px; }
+  #slides-container.layout-marquee .dots-container, #slides-container.layout-plate .dots-container,
+  #slides-container.layout-marquee .arrow, #slides-container.layout-plate .arrow { margin-top: -6px; }
 }
 
 /* Focus: the theme's Ivory ring on keyboard / remote focus. !important because the plugin's TV layout sets outline:none
@@ -657,8 +690,9 @@ a:hover { color: var(--dl-ivory); }
 .selectionCommandsPanel .paper-icon-button-light:hover:not(:disabled),
 .selectionCommandsPanel .paper-icon-button-light:active:not(:disabled),
 .selectionCommandsPanel .paper-icon-button-light:focus,
-.selectionCommandsPanel .paper-icon-button-light:focus-visible,
 .selectionCommandsPanel .paper-icon-button-light.show-focus:focus { color: var(--dl-ink); background-color: #0A0A0A1A; outline-color: var(--dl-ink) !important; }
+/* own rule: an unsupported :focus-visible must not void the list above (same for the MUI button below) */
+.selectionCommandsPanel .paper-icon-button-light:focus-visible { color: var(--dl-ink); background-color: #0A0A0A1A; outline-color: var(--dl-ink) !important; }
 .mdl-switch__track, .MuiSwitch-track { background-color: #F4F1EA33 !important; }
 .MuiSwitch-colorPrimary.Mui-checked, .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { color: var(--dl-ivory); }
 .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { background-color: var(--dl-tint) !important; opacity: 1; }
@@ -669,5 +703,6 @@ a:hover { color: var(--dl-ivory); }
 .MuiSwitch-switchBase.Mui-checked { color: var(--dl-ivory); }
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb { background: var(--dl-ivory); }
 .MuiButton-containedPrimary { background-color: var(--dl-ivory); color: var(--dl-ink); }
-.MuiButton-containedPrimary:hover, .MuiButton-containedPrimary:focus-visible, .MuiButton-containedPrimary.Mui-focusVisible { background-color: #fff !important; color: var(--dl-ink) !important; }
+.MuiButton-containedPrimary:hover, .MuiButton-containedPrimary.Mui-focusVisible { background-color: #fff !important; color: var(--dl-ink) !important; }
+.MuiButton-containedPrimary:focus-visible { background-color: #fff !important; color: var(--dl-ink) !important; }
 .MuiPaper-root { background-color: var(--dl-surface); background-image: none; color: var(--dl-ivory); }
