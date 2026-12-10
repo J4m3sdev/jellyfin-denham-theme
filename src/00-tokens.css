@@ -34,4 +34,6 @@
   --dl-edge-hover: #F4F1EA59;
   --dl-ring: 3px;            /* focus ring width; the TV launcher uses 3.5dp (ShelfFocus.kt) */
   --dl-ease: cubic-bezier(.2, .7, .2, 1);
+  /* Media Bar hero: fades to solid Ink at the bottom, behind the first Home rows */
+  --dl-hero-fade: linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,.9) 14%, rgba(10,10,10,.5) 34%, rgba(10,10,10,0) 55%);
 }

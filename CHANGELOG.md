@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.0 (2026-12-10)
+Media Bar hero skin and brand art on Home.
+
+Added
+- Home shows the Thinker still behind its rows, under an Ink gradient (heavier on the left where the row titles are). It sits behind the Media Bar hero and the cards. If Jellyfin's own backdrops are on, the title's art is shown instead. Browsers without `:has()` keep a plain Ink Home.
+- Media Bar hero: a title with no backdrop shows the Athena still instead of an empty black panel. It is turned off while a trailer plays.
+- README: a short Media Bar section (which plugins and versions, one restart, trailers off).
+
+Changed
+- The Media Bar skin is rewritten against Media Bar 3.0.2.0. Its old selectors were for an earlier version of the plugin.
+- Media Bar text uses Sora, and its small labels (the spec line, rating badge, settings values) use JetBrains Mono, in sentence case with normal letter spacing. No condensed or narrow face is left.
+- Media Bar panels, overlays, arrows and settings panel are Ink. The hero fades to solid Ink at the bottom so it runs into the Home rows.
+- Media Bar buttons: Play is solid Ivory with Ink text; Details and Favorite are hairline Ink buttons with Ivory icons. All use the theme's corner radius. Favorited and the rating star use the tint instead of red and gold.
+- Media Bar dots are soft Ivory with the active one full Ivory; the slide progress line is the tint.
+- Media Bar buttons, arrows, pause and settings get the theme's Ivory focus ring on keyboard and TV remote focus.
+- ASSETS.md: Athena and Thinker are now in use; Apollo, Atlas and Nike stay reserved.
+- README pins `@v0.2.0`.
+
 ## v0.1.3 (2026-12-10)
 Fixes from a read-only review.
 
