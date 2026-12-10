@@ -35,3 +35,10 @@ BRITTLE: the wrapper has no id, so the class chain below is copied from the 10.1
 - The video player header is `.skinHeader.osdHeader` (also `.skinHeader-withBackground`); keep it a gradient.
 - Removed as absent from 10.11.11: `.itemTagline`, `.sectionTitle-link`, `.navMenuDivider`, `.osdSliderBubble`, `.skipIntro`, `.btnSkipSegment`.
 - Tiles without art (Live TV, empty libraries) use `.cardImageContainer.defaultCardBackground.defaultCardBackgroundN` with a `.cardImageIcon` material icon.
+
+## Added in v0.1.2 (checked against the 10.11.11 web bundle)
+- Text under a card (`.cardText`, `.cardText-first`, `.cardText-secondary`) is a direct child of `.cardBox`; `.cardFooter` only exists inside footer-panel cards (`.visualCardBox`, such as the sign-in user tiles).
+- Stock marks centered text with `.cardTextCentered { text-align: center !important }`. The theme left-aligns it and re-centers it only for `#divUsers` (sign-in tiles) and `.localUsers` (dashboard users).
+- There is no `.roundCard` class in 10.11.11, and no card has `border-radius: 50%`.
+- Home sections are `.homeSectionsContainer .verticalSection`; their title is `.sectionTitleContainer.sectionTitleContainer-cards`. Details, search and similar pages use a bare `h2.sectionTitle.sectionTitle-cards` instead.
+- Card hover and focus rules tie on specificity, so the hover block sits above the focus block in `src/30-home-cards.css` and focus wins by order.

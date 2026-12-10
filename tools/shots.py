@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Screenshot the theme against a LOCAL throwaway Jellyfin 10.11.11 (never the real server).
-Usage: python3 tools/shots.py <outdir> [names...]   names: login home details details-fallback loading drawer dialog player
-Env: JF_URL (default http://localhost:8096), JF_USER/JF_PASS (the throwaway test account), JF_IDS="id1,id2,id3" (film with backdrop, second film, film without)"""
+Usage: python3 tools/shots.py <outdir> [names...]   names: login home library (needs JF_LIB=<library id>) details details-fallback loading drawer dialog player
+Env: JF_URL (default http://localhost:8096), JF_USER/JF_PASS (the throwaway test account) or JF_TOKEN+JF_SERVER_ID+JF_USER_ID, JF_IDS="id1,id2,id3" (film with backdrop, second film, film without)"""
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 BASE = os.environ.get("JF_URL", "http://localhost:8096")
-USER, PASS = os.environ.get("JF_USER", "tester"), os.environ["JF_PASS"]
+USER, PASS = os.environ.get("JF_USER", "tester"), os.environ.get("JF_PASS", "")
+TOKEN = os.environ.get("JF_TOKEN")  # alternative to JF_PASS: an access token for the throwaway server (also needs JF_SERVER_ID, JF_USER_ID)
 ID_BD, ID_BD2, ID_NOBD = os.environ["JF_IDS"].split(",")
 out = sys.argv[1]; names = sys.argv[2:] or ["login", "home", "details", "details-fallback", "loading", "drawer", "dialog"]
 os.makedirs(out, exist_ok=True)
 SPIN = """() => { const e=document.createElement('div'); e.setAttribute('dir','ltr'); e.className='docspinner mdl-spinner mdlSpinnerActive'; e.id='__spin';
  e.innerHTML='<div class="mdl-spinner__layer mdl-spinner__layer-1"><div class="mdl-spinner__circle-clipper mdl-spinner__left"><div class="mdl-spinner__circle mdl-spinner__circleLeft"></div></div><div class="mdl-spinner__circle-clipper mdl-spinner__right"><div class="mdl-spinner__circle mdl-spinner__circleRight"></div></div></div>'; document.body.appendChild(e); }"""
 async def login(pg):
+    if TOKEN:
+        creds = json.dumps({"Servers": [{"ManualAddress": BASE, "manualAddressOnly": True, "Id": os.environ["JF_SERVER_ID"], "UserId": os.environ["JF_USER_ID"], "AccessToken": TOKEN, "LastConnectionMode": 2, "DateLastAccessed": 9999999999999, "Name": "local"}]})
+        await pg.goto(BASE + "/web/index.html"); await pg.wait_for_timeout(1500); await pg.evaluate("c => localStorage.setItem('jellyfin_credentials', c)", creds)
+        await pg.goto(BASE + "/web/index.html"); await pg.wait_for_timeout(3000)
+        await pg.wait_for_selector("#indexPage:not(.hide) .card", timeout=20000); await pg.wait_for_timeout(3000)
+        return
     await pg.goto(BASE + "/web/index.html#/login.html"); await pg.wait_for_selector("#txtManualName", timeout=20000)
     await pg.fill("#txtManualName", USER); await pg.fill("#txtManualPassword", PASS)
     await pg.click("#loginPage button[type=submit]")
@@ -34,6 +41,8 @@ async def main():
         await login(pg)
         if "home" in names:
             await pg.screenshot(path=f"{out}/home.png")
+        if "library" in names and os.environ.get("JF_LIB"):
+            await pg.goto(f"{BASE}/web/index.html#/movies?topParentId={os.environ['JF_LIB']}&collectionType=movies"); await pg.wait_for_timeout(4000); await pg.screenshot(path=f"{out}/library.png")
         if "drawer" in names:
             await pg.click(".mainDrawerButton"); await pg.wait_for_timeout(900); await pg.screenshot(path=f"{out}/drawer.png"); await pg.reload(); await pg.wait_for_timeout(2500)
         if "details" in names:

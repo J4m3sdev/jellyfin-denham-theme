@@ -25,6 +25,16 @@
   --dl-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --dl-radius: 10px;
+  /* Type scale for headings and cards (rem follows Jellyfin's own viewport scaling, about 14.9px at 1080p, as in the mockup) */
+  --dl-fs-section: 1.5rem;       /* row and section titles */
+  --dl-fs-card-title: 1rem;      /* title under a card */
+  --dl-fs-card-sub: .875rem;     /* year, episode, series line under a card */
+  --dl-lh-card: 1.3;
+  --dl-gap-title: .9rem;         /* section title to its content, generic sections */
+  --dl-gap-title-cards: .3rem;   /* section title to a row of cards (cards already carry .6rem of their own margin) */
+  --dl-gap-section: 1rem;        /* extra space between one row of cards and the next title */
+  --dl-edge: var(--dl-rule);     /* 1px hairline around card art, so dark art does not melt into Ink */
+  --dl-edge-hover: #F4F1EA59;
   --dl-ring: 3px;            /* focus ring width; the TV launcher uses 3.5dp (ShelfFocus.kt) */
   --dl-ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -75,7 +85,7 @@ a:hover { color: var(--dl-ivory); }
 /* Section / row headings: sentence case, no tracking (Guidelines p6) */
 .sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-family: var(--dl-ui); font-weight: 600; letter-spacing: normal; text-transform: none; }
 .emby-tab-button, .navMenuOptionText, .pageTitle, .cardText-first { font-family: var(--dl-ui); }
-.sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: 1.5rem; }
+.sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: var(--dl-fs-section); line-height: 1.25; }
 .sectionTitleButton { color: var(--dl-ivory); }
 
 /* Buttons */
@@ -158,8 +168,19 @@ a:hover { color: var(--dl-ivory); }
 .cardScalable, .cardImageContainer, .cardOverlayContainer { border-radius: var(--dl-radius); }
 .visualCardBox { background-color: var(--dl-surface); border: 1px solid var(--dl-rule); }
 .cardBox:not(.visualCardBox) .cardPadder { background-color: var(--dl-surface); }
-.cardText { font-family: var(--dl-ui); font-weight: 600; font-size: 1rem; color: var(--dl-ivory); }
-.cardText-secondary { font-weight: 400; font-size: .87rem; color: var(--dl-muted); }
+/* Text under a card: left-aligned and flush with the image edge, one size and weight for every kind of card (home, library, details, search) */
+.cardText { font-family: var(--dl-ui); font-weight: 600; font-size: var(--dl-fs-card-title); line-height: var(--dl-lh-card); letter-spacing: normal; color: var(--dl-ivory); }
+.cardText-secondary { font-weight: 400; font-size: var(--dl-fs-card-sub); color: var(--dl-muted); }
+/* 10.11 puts the text lines straight inside .cardBox (no .cardFooter), so flush them with the image edge. Footer-panel cards (.visualCardBox) keep their own padding. */
+.cardBox > .cardText { padding: .15rem 0 0; }
+.cardBox > .cardText-first { padding-top: .6rem; }
+.cardTextCentered, .cardTextCentered > .textActionButton { text-align: left !important; }
+/* Sign-in user tiles (#divUsers, footer-panel cards) and the dashboard users grid keep centered names. 10.11.11 has no round cards. */
+#divUsers .cardTextCentered, #divUsers .cardTextCentered > .textActionButton,
+.localUsers .cardTextCentered, .localUsers .cardTextCentered > .textActionButton { text-align: center !important; }
+/* Hairline edge on card art (cards with a footer panel, .visualCardBox, already have a border) */
+.cardBox:not(.visualCardBox) .cardScalable { box-shadow: 0 0 0 1px var(--dl-edge); }
+.detailImageContainer .cardBox .cardScalable { box-shadow: none; }
 /* Tiles with no image (Live TV, empty libraries, items without art). Guidelines v3 p5: Navy is a gradient stop only, never a flat fill,
    so these are the mockup's Ink-based gradients (mockup.css g1-g5) with the icon in soft Ivory. */
 .defaultCardBackground1 { background-image: linear-gradient(150deg, #2b3d63 0%, #12192a 60%, #0d0d0d 100%); }
@@ -170,6 +191,15 @@ a:hover { color: var(--dl-ivory); }
 .defaultCardBackground { box-shadow: inset 0 0 0 1px #F4F1EA14; }
 .defaultCardBackground .cardImageIcon { color: #F4F1EAB3; }
 
+/* Card hover lift only where there is a pointer; reduced motion removes it below. Kept ABOVE the focus rules: hover and focus tie on specificity, so focus must come later and win. */
+@media (hover: hover) and (pointer: fine) {
+  .card .cardBox { transition: transform .18s var(--dl-ease); }
+  .card:hover .cardBox { transform: translateY(-3px); }
+  .card:hover .cardBox:not(.visualCardBox) .cardScalable { box-shadow: 0 0 0 1px var(--dl-edge-hover); }
+  .card:hover .cardBox.visualCardBox { border-color: var(--dl-edge-hover); }
+  .detailImageContainer .card:hover .cardBox .cardScalable { box-shadow: none; }
+}
+
 /* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
 .card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
@@ -177,6 +207,8 @@ a:hover { color: var(--dl-ivory); }
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
+.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox:not(.visualCardBox) .cardScalable,
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
 .card.show-focus:focus .cardBox, .card:focus-visible .cardBox { transform: scale(1.04); }
@@ -187,23 +219,20 @@ a:hover { color: var(--dl-ivory); }
     border-color: var(--dl-ivory) !important;
     outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius);
   }
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; }
+  .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transform: scale(1.04); }
 }
 .cardOverlayButton, .cardOverlayFab-primary { color: var(--dl-ivory); }
 .cardOverlayFab-primary { background: var(--dl-ivory); color: var(--dl-ink); border: 0; }
 .cardOverlayContainer { background: linear-gradient(to top, #0A0A0AE6, #0A0A0A33); }
 .cardIndicators .indicator { background: #0A0A0ACC; color: var(--dl-ivory); }
 .playedIndicator { color: var(--dl-ink); }
-.personCard .cardScalable { border: 1px solid var(--dl-rule); }
-
-/* Card hover lift only where there is a pointer; reduced motion removes it below */
-@media (hover: hover) and (pointer: fine) {
-  .card .cardBox { transition: transform .18s var(--dl-ease); }
-  .card:hover .cardBox { transform: translateY(-3px); }
-}
 
 /* Home row spacing and the "Continue watching" progress bar sits on the image edge */
 .verticalSection { margin-bottom: 2.4rem; }
-.sectionTitleContainer { margin-bottom: .9rem; }
+.homeSectionsContainer .verticalSection { margin-bottom: var(--dl-gap-section); } /* home rows only; dashboard, settings and details keep the roomier gap */
+.sectionTitleContainer { margin-bottom: var(--dl-gap-title); }
+.sectionTitleContainer-cards { margin-bottom: var(--dl-gap-title-cards); padding-top: .8em; }
 .itemProgressBar { height: 5px; }
 .emby-scrollbuttons .paper-icon-button-light { background: #0A0A0ACC; border: 1px solid var(--dl-rule); color: var(--dl-ivory); }
 .homeSectionsContainer .emby-button.sectionTitleTextButton { color: var(--dl-ivory); }
@@ -441,6 +470,9 @@ a:hover { color: var(--dl-ivory); }
   .docspinner::before { animation: none; opacity: 1; }
   .docspinner::after { animation: none; opacity: 1; transform: none; }
   .card .cardBox, .card:hover .cardBox, .card:focus-visible .cardBox, .card.show-focus:focus .cardBox { transition: none; transform: none; }
+  @supports selector(:has(*)) {
+    .card:has(.cardImageContainer:focus-visible, .cardImageContainer.show-focus:focus) .cardBox { transition: none; transform: none; }
+  }
   .backdropImageFadeIn, .itemBackdrop { animation: none; }
   .progressring-spiner { animation: none; }
   .backdropImage { transition: none; }

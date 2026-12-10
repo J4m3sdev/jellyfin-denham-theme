@@ -26,7 +26,7 @@ a:hover { color: var(--dl-ivory); }
 /* Section / row headings: sentence case, no tracking (Guidelines p6) */
 .sectionTitle, .sectionTitle-cards, h1, h2, h3 { font-family: var(--dl-ui); font-weight: 600; letter-spacing: normal; text-transform: none; }
 .emby-tab-button, .navMenuOptionText, .pageTitle, .cardText-first { font-family: var(--dl-ui); }
-.sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: 1.5rem; }
+.sectionTitle-cards, .sectionTitleContainer .sectionTitle { font-size: var(--dl-fs-section); line-height: 1.25; }
 .sectionTitleButton { color: var(--dl-ivory); }
 
 /* Buttons */
