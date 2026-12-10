@@ -6,7 +6,7 @@ Fixes from a read-only review.
 Fixed
 - The active header tab is Ivory again with the tint underline; it was the same muted grey as the other tabs.
 - TV layout: only the focused card gets the focus ring. Jellyfin marks every card with `show-focus` there, so all cards showed the ring at once.
-- The focus background on buttons no longer resets their background image (the header avatar disappeared on focus).
+- The keyboard focus background now sets only `background-color`, so it no longer resets other background properties (image, size, position) on a focused button.
 - Cards whose image button takes focus now also grow slightly, like other focused cards (off with reduced motion).
 - README pins `@v0.1.3`.
 
