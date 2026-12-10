@@ -7,8 +7,9 @@ Fixed
 - The active header tab is Ivory again with the tint underline; it was the same muted grey as the other tabs.
 - TV layout: only the focused card gets the focus ring. Jellyfin marks every card with `show-focus` there, so all cards showed the ring at once.
 - The keyboard focus background now sets only `background-color`, so it no longer resets other background properties (image, size, position) on a focused button.
-- Cards whose image button takes focus now also grow slightly, like other focused cards (off with reduced motion).
 - Card focus rings use only keyboard and remote focus selectors (`:focus-visible` and Jellyfin's TV focus), the same ones the focus scale uses. A keyboard-focused header tab label turns Ivory.
+- Older TV browsers without `:focus-visible` keep the remote focus ring on cards and buttons (the focus rules no longer share one selector list).
+- The active tab underline is a flat bar instead of a curved one.
 - README pins `@v0.1.3`.
 
 ## v0.1.2 (2026-12-09)
