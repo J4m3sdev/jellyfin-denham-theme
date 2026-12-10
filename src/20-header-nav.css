@@ -17,13 +17,17 @@
 .skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
 .skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
 .skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
-/* background-color only: the avatar is an inline background-image sized by stock .headerUserButtonRound */
+/* No round hairline on the header user (avatar) button */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
 .emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
-.emby-tab-button-active, .emby-tab-button-active:hover { color: var(--dl-ivory); }
+.emby-tab-button:focus-visible { color: var(--dl-ivory); } /* own rule: an unsupported :focus-visible must not void the line above */
+/* .headerTabs prefix so the active tab out-specifies the muted .headerTabs rule above */
+.emby-tab-button-active, .emby-tab-button-active:hover,
+.headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
 .emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
 .emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
+.emby-tabs-slider .emby-tab-button-active { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } /* flat underline; focus rings keep the radius */
 
 .mainDrawer, .drawer-open { background-color: var(--dl-ink); border-right: 1px solid var(--dl-rule); }
 .navMenuOption { color: var(--dl-muted); border-radius: var(--dl-radius); margin: 2px 8px; }

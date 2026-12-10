@@ -35,14 +35,14 @@
   .detailImageContainer .card:hover .cardBox .cardScalable { box-shadow: none; }
 }
 
-/* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
-.card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+/* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox:not(.visualCardBox) .cardScalable,
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }

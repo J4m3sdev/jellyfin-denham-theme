@@ -15,13 +15,13 @@ Native apps (Android TV, iOS, etc.) ignore web CSS. This themes the web client o
 Dashboard, then **Branding**, then **Custom CSS code**. Paste:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.1.2/theme/denham.css");
+@import url("https://cdn.jsdelivr.net/gh/J4m3sdev/jellyfin-denham-theme@v0.1.3/theme/denham.css");
 /* Optional fallback, see fallback/inline-fallback.css */
 ```
 
 `@import` has to be the first line. Paste the contents of [`fallback/inline-fallback.css`](fallback/inline-fallback.css) under it, so the page still opens in Ink and Ivory if the CDN is slow or down. Save, then hard-refresh the browser (Ctrl or Cmd + Shift + R).
 
-Pin the version in the URL (`@v0.1.2`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
+Pin the version in the URL (`@v0.1.3`). Don't use `@latest` or `@main`, because the CDN caches branches and a change could land before you have tested it.
 
 Optional: for sign-in, set **Dashboard > Branding > Login disclaimer** to your own one-liner. The theme styles it in mono under the form.
 

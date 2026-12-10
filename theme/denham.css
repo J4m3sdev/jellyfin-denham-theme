@@ -104,7 +104,7 @@ a:hover { color: var(--dl-ivory); }
 .paper-icon-button-light.show-focus:focus, .listItem.show-focus:focus, .alphaPickerButton.show-focus:focus,
 .emby-button:focus-visible, .navMenuOption:focus-visible, .emby-tab-button:focus-visible,
 .paper-icon-button-light:focus-visible, .listItem:focus-visible, .alphaPickerButton:focus-visible {
-  background: #F4F1EA1A; color: var(--dl-ivory);
+  background-color: #F4F1EA1A; color: var(--dl-ivory); /* not the shorthand: keep any background-image on the button */
   /* !important because stock 10.11.11 sets outline:none!important on .emby-button, .paper-icon-button-light and .alphaPickerButton,
      which silently removed this ring in v0.1.0 */
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 2px !important;
@@ -143,13 +143,17 @@ a:hover { color: var(--dl-ivory); }
 .skinHeader:not(.osdHeader) .headerRight .headerButton:hover,
 .skinHeader:not(.osdHeader) .headerRight .headerButton:focus-visible,
 .skinHeader:not(.osdHeader) .headerRight .headerButton.show-focus:focus { color: var(--dl-ivory); border-color: #F4F1EA55; background-color: transparent; }
-/* background-color only: the avatar is an inline background-image sized by stock .headerUserButtonRound */
+/* No round hairline on the header user (avatar) button */
 .skinHeader:not(.osdHeader) .headerRight .headerUserButton { border: 0; }
 .headerTabs .emby-tab-button, .emby-tab-button { color: var(--dl-muted); font-weight: 600; text-transform: none; letter-spacing: normal; }
 .emby-tab-button:hover, .emby-tab-button.show-focus:focus { color: var(--dl-ivory); }
-.emby-tab-button-active, .emby-tab-button-active:hover { color: var(--dl-ivory); }
+.emby-tab-button:focus-visible { color: var(--dl-ivory); } /* own rule: an unsupported :focus-visible must not void the line above */
+/* .headerTabs prefix so the active tab out-specifies the muted .headerTabs rule above */
+.emby-tab-button-active, .emby-tab-button-active:hover,
+.headerTabs .emby-tab-button-active, .headerTabs .emby-tab-button-active:hover { color: var(--dl-ivory); }
 .emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { background: var(--dl-tint); }
 .emby-tabs-slider .emby-tab-button-active { border-bottom: 2px solid var(--dl-tint); }
+.emby-tabs-slider .emby-tab-button-active { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } /* flat underline; focus rings keep the radius */
 
 .mainDrawer, .drawer-open { background-color: var(--dl-ink); border-right: 1px solid var(--dl-rule); }
 .navMenuOption { color: var(--dl-muted); border-radius: var(--dl-radius); margin: 2px 8px; }
@@ -200,14 +204,14 @@ a:hover { color: var(--dl-ivory); }
   .detailImageContainer .card:hover .cardBox .cardScalable { box-shadow: none; }
 }
 
-/* Focus / hover: ivory ring + slight lift, same language as the TV launcher */
-.card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable,
-.card.show-focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox.visualCardBox,
+/* Keyboard / remote focus only: ivory ring + slight lift, same language as the TV launcher.
+   TV layout puts .show-focus on every card, so it always needs :focus too. Plain :focus is not used. */
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus:focus .cardBox.visualCardBox,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable, .card:focus-visible .cardBox.visualCardBox {
   border-color: var(--dl-ivory) !important;
   outline: var(--dl-ring) solid var(--dl-ivory) !important; outline-offset: 3px; border-radius: var(--dl-radius); /* stock .cardBox has outline:none!important */
 }
-.card:focus .cardBox:not(.visualCardBox) .cardScalable, .card.show-focus .cardBox:not(.visualCardBox) .cardScalable,
+.card.show-focus:focus .cardBox:not(.visualCardBox) .cardScalable,
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable { box-shadow: none; } /* the focus ring above replaces the hairline */
 /* Focused card grows slightly, like the TV launcher and the mockup (scale 1.04) */
 .card .cardBox { transition: transform .18s var(--dl-ease); }
