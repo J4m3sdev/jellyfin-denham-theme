@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.2 (unreleased, proposed in a PR)
+Headings and cards, one consistent scale.
+
+Changed
+- Text under cards is left-aligned and flush with the image edge on every card type (home, library, details, search). Round cards and the sign-in user tiles stay centered.
+- Card title 1rem / 600 and subtitle .875rem / 400 muted, now driven by tokens (`--dl-fs-card-title`, `--dl-fs-card-sub`, `--dl-lh-card`).
+- Section titles use `--dl-fs-section` with a controlled gap to their row (`--dl-gap-title-cards`). Home rows are spaced closer together (`--dl-gap-section`); dashboard, settings and details keep the roomier gap.
+- The cast-card border is replaced by the same hairline as every other card.
+- Card art gets a 1px hairline (`--dl-edge`) so dark art no longer melts into Ink. It brightens on hover (`--dl-edge-hover`) and gives way to the focus ring on focus.
+- When a card is hovered and focused at once, the focus look wins (the hover rules now sit above the focus rules). Focus ring and scale values are unchanged.
+
 ## v0.1.1 (2026-12-09)
 Fixes from a read-only review (Gemini 4 Carbon via Antigravity, each item checked against the source and the 10.11.11 web bundle), plus polish after the first live install.
 

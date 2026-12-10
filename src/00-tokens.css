@@ -22,6 +22,16 @@
   --dl-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --dl-radius: 10px;
+  /* Type scale for headings and cards (rem follows Jellyfin's own viewport scaling, about 14.9px at 1080p, as in the mockup) */
+  --dl-fs-section: 1.5rem;       /* row and section titles */
+  --dl-fs-card-title: 1rem;      /* title under a card */
+  --dl-fs-card-sub: .875rem;     /* year, episode, series line under a card */
+  --dl-lh-card: 1.3;
+  --dl-gap-title: .9rem;         /* section title to its content, generic sections */
+  --dl-gap-title-cards: .3rem;   /* section title to a row of cards (cards already carry .6rem of their own margin) */
+  --dl-gap-section: 1rem;        /* extra space between one row of cards and the next title */
+  --dl-edge: var(--dl-rule);     /* 1px hairline around card art, so dark art does not melt into Ink */
+  --dl-edge-hover: #F4F1EA59;
   --dl-ring: 3px;            /* focus ring width; the TV launcher uses 3.5dp (ShelfFocus.kt) */
   --dl-ease: cubic-bezier(.2, .7, .2, 1);
 }
