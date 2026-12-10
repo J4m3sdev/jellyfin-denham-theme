@@ -556,10 +556,11 @@ a:hover { color: var(--dl-ivory); }
   #slides-container.layout-marquee .slide-content { background: #0A0A0A8F; border-color: #F4F1EA21; }
 }
 
-/* FALLBACK: a title with no backdrop gets a broken (404) img.backdrop and an empty hero; that slide's container gets the Athena
-   still. Only then: the plugin puts tag= in the src of every real backdrop (a missing one is /Backdrop/0?quality=60), so slides
-   with a real backdrop never show the still while it loads (.awaiting-image), fades in, or after a trailer, unless it fails
-   (.image-failed). Ink stays if the still fails to load. Also dropped while a trailer plays (this container paints above it).
+/* FALLBACK: Athena shows for titles with no backdrop (broken 404 img.backdrop, empty hero), and for a backdrop that fails to load
+   while the plugin's blur placeholder is on (the default): only then does it add .image-failed. The plugin puts tag= in the src
+   of every real backdrop (a missing one is /Backdrop/0?quality=60), so a real backdrop never shows the still while it loads
+   (.awaiting-image), fades in, or after a trailer. Ink stays if the still fails to load. Also dropped while a trailer plays
+   (this container paints above it).
    Without :has() the hero keeps stock behavior (black for titles with no backdrop). */
 @supports selector(:has(*)) {
   #slides-container .slide:not(:has(.video-container.active)):not(:has(img.backdrop[src*="tag="]:not(.image-failed))) .backdrop-container {
@@ -607,7 +608,9 @@ a:hover { color: var(--dl-ivory); }
 .bar-loading .unfilled-bar { background: var(--dl-stone); }
 
 /* Room for the focus ring: .slide-content clips (overflow: hidden) and the button row is flush with its left and bottom edges,
-   so 6px of padding, cancelled by an equal negative margin, grows the clip box without moving anything or letting text spill.
+   so 6px of padding, cancelled by an equal negative margin, grows the clip box without letting text spill. The hero text and
+   buttons don't move; in marquee and plate the slide dots and arrows sit up to 6px lower (the plugin's positionDots() places
+   them below the .slide-content box, which now includes the padding).
    The ring needs 5px (3px ring + 2px offset). Same in classic, marquee and plate, desktop and TV (TV plate is top-anchored:
    the padding then just extends the box down). content-box so the padding adds to the plugin's widths instead of eating them.
    Not on portrait phones: the marquee panel there has its own 1.15rem padding, and the other layouts recenter it with
